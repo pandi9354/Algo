@@ -1,0 +1,2541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Alice Blue Algo Trading</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .user-info-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .user-info {
+            cursor: pointer;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d5aa0;
+            --accent: #00c9a7;
+            --danger: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --light-bg: #f8f9fa;
+            --dark-text: #333;
+            --light-text: #fff;
+            --border-color: #e1e5eb;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--light-text);
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-container i {
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            padding: 1.5rem 0;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: var(--dark-text);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: rgba(45, 90, 160, 0.1);
+            color: var(--secondary);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .sidebar-menu i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .page-header h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Client Selection - Updated for Multi-Select */
+        .client-selector {
+            background: white;
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .client-selector-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .client-selector-header h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .client-selector-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            position: relative;
+        }
+
+        .multi-select-container {
+            position: relative;
+            min-width: 250px;
+        }
+
+        .multi-select-button {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .multi-select-button:hover {
+            border-color: var(--secondary);
+        }
+
+        .multi-select-button.open {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(45, 90, 160, 0.1);
+        }
+
+        .multi-select-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-top: 5px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .multi-select-dropdown.open {
+            display: block;
+        }
+
+        .multi-select-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .multi-select-item:last-child {
+            border-bottom: none;
+        }
+
+        .multi-select-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .multi-select-item input {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .multi-select-search {
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .multi-select-search input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .multi-select-actions {
+            padding: 10px 15px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* ENHANCED CLIENT MARGIN DETAILS - HORIZONTAL VIEW */
+        .client-margin-details {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+            border: 1px solid #e2e8f0;
+            display: none;
+        }
+
+        .client-margin-details.open {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .client-margin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .client-margin-header h4 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .margin-summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .margin-summary-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid;
+            transition: var(--transition);
+        }
+
+        .margin-summary-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .margin-summary-card.total {
+            border-left-color: var(--primary);
+        }
+
+        .margin-summary-card.available {
+            border-left-color: var(--success);
+        }
+
+        .margin-summary-card.used {
+            border-left-color: var(--warning);
+        }
+
+        .margin-summary-card.utilization {
+            border-left-color: var(--secondary);
+        }
+
+        .margin-summary-label {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .margin-summary-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark-text);
+        }
+
+        .margin-summary-subvalue {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-top: 3px;
+        }
+
+        /* Horizontal Client List */
+        .client-margin-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .client-margin-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .client-margin-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        .client-margin-list::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+
+        .client-margin-list::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        .client-margin-item {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            transition: var(--transition);
+            border-left: 4px solid;
+        }
+
+        .client-margin-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .client-margin-item.safe {
+            border-left-color: var(--success);
+        }
+
+        .client-margin-item.warning {
+            border-left-color: var(--warning);
+        }
+
+        .client-margin-item.critical {
+            border-left-color: var(--danger);
+        }
+
+        .client-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .client-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .client-name-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .client-name {
+            font-weight: 600;
+            color: var(--primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .client-status {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .client-status.safe {
+            background-color: rgba(46, 204, 113, 0.15);
+            color: var(--success);
+        }
+
+        .client-status.warning {
+            background-color: rgba(243, 156, 18, 0.15);
+            color: var(--warning);
+        }
+
+        .client-status.critical {
+            background-color: rgba(231, 76, 60, 0.15);
+            color: var(--danger);
+        }
+
+        /* Horizontal progress bars and metrics */
+        .client-metrics {
+            display: flex;
+            gap: 15px;
+            margin-top: 8px;
+        }
+
+        .metric-item {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            color: #6c757d;
+            margin-bottom: 3px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .metric-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        .metric-value.positive {
+            color: var(--success);
+        }
+
+        .metric-value.warning {
+            color: var(--warning);
+        }
+
+        .metric-value.critical {
+            color: var(--danger);
+        }
+
+        .progress-container {
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-bar.safe {
+            background: var(--success);
+        }
+
+        .progress-bar.warning {
+            background: var(--warning);
+        }
+
+        .progress-bar.critical {
+            background: var(--danger);
+        }
+
+        /* Margin Actions */
+        .margin-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .margin-timestamp {
+            font-size: 0.8rem;
+            color: #6c757d;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-refresh-margin {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .btn-refresh-margin:hover {
+            background: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .btn-refresh-margin:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-refresh-margin.refreshing i {
+            animation: spin 1s linear infinite;
+        }
+
+        .no-clients-selected {
+            text-align: center;
+            padding: 30px 20px;
+            color: #6c757d;
+        }
+
+        .no-clients-selected i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #dee2e6;
+        }
+
+        .no-clients-selected p {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .no-clients-selected small {
+            font-size: 0.85rem;
+        }
+
+        /* Portfolio Summary Cards */
+        .portfolio-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border-top: 4px solid;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .summary-card.total-value {
+            border-top-color: var(--secondary);
+        }
+
+        .summary-card.day-pnl {
+            border-top-color: var(--success);
+        }
+
+        .summary-card.unrealized-pnl {
+            border-top-color: var(--accent);
+        }
+
+        .summary-card.margin-used {
+            border-top-color: var(--warning);
+        }
+
+        .summary-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .total-value .card-icon { background: #e3f2fd; color: var(--secondary); }
+        .day-pnl .card-icon { background: #e8f5e9; color: var(--success); }
+        .unrealized-pnl .card-icon { background: #e0f2f1; color: var(--accent); }
+        .margin-used .card-icon { background: #fff3e0; color: var(--warning); }
+
+        .card-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 5px;
+        }
+
+        .card-change {
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .change-positive {
+            color: var(--success);
+        }
+
+        .change-negative {
+            color: var(--danger);
+        }
+
+        .change-neutral {
+            color: #6c757d;
+        }
+
+        /* Portfolio Charts */
+        .portfolio-charts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .portfolio-charts {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-header h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        /* Holdings Table */
+        .holdings-container {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .section-header h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+
+        .section-header h3 i {
+            color: var(--secondary);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .table-container table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        .table-container thead {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .table-container th {
+            padding: 14px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: white;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            border: none;
+        }
+
+        .table-container th:first-child {
+            border-radius: 8px 0 0 0;
+        }
+
+        .table-container th:last-child {
+            border-radius: 0 8px 0 0;
+        }
+
+        .table-container td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+            color: #333;
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+
+        .table-container tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .table-container tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* Instrument badges */
+        .instrument-badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .instrument-equity {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .instrument-derivatives {
+            background-color: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .instrument-commodities {
+            background-color: #fff3e0;
+            color: #f57c00;
+        }
+
+        /* P&L badges */
+        .pnl-badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .pnl-positive {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .pnl-negative {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .pnl-neutral {
+            background-color: #e2e3e5;
+            color: #383d41;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(45, 90, 160, 0.1);
+        }
+
+        .btn-refresh {
+            padding: 8px 16px;
+            background-color: #f8f9fa;
+            color: var(--primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-refresh:hover {
+            background-color: #e9ecef;
+        }
+
+        .btn-refresh.refreshing i {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #dee2e6;
+        }
+
+        .empty-state h4 {
+            margin: 10px 0;
+            color: #495057;
+        }
+        
+        .empty-state p {
+            color: #6c757d;
+            font-size: 0.95rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Loading */
+        .loading-margin {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .loading-margin i {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .loading-margin p {
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 220px;
+            }
+            
+            .main-content {
+                padding: 1.5rem;
+            }
+            
+            .margin-summary-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .sidebar-menu li {
+                flex: 1;
+                min-width: 150px;
+            }
+            
+            .portfolio-charts {
+                grid-template-columns: 1fr;
+            }
+            
+            .margin-summary-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .client-metrics {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-summary {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .nav-links a {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .client-selector-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .client-selector-controls {
+                width: 100%;
+            }
+            
+            .multi-select-container {
+                min-width: 100%;
+            }
+            
+            .client-margin-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .client-info {
+                width: 100%;
+            }
+            
+            .margin-actions {
+                flex-direction: column;
+                gap: 10px;
+                align-items: stretch;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .portfolio-summary {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-container {
+                padding: 1rem;
+            }
+            
+            .chart-wrapper {
+                height: 250px;
+            }
+            
+            .table-container th, 
+            .table-container td {
+                padding: 10px 8px;
+                font-size: 0.85rem;
+            }
+            
+            .card-value {
+                font-size: 1.6rem;
+            }
+            
+            .portfolio-charts {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <i class="fas fa-chart-line"></i>
+            <div class="logo-text">
+                <h1>Alice Blue Algo Trading</h1>
+            </div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/strategies">Algo Strategies</a>
+            <a href="/market">Market</a>
+            <a href="/portfolio" class="active">Portfolio</a>
+            <a href="/tradehistory">Trade History</a>
+        </div>
+        
+        <a href="/settings" class="user-info-link">
+            <div class="user-info">
+                <div class="user-avatar">AB</div>
+                <div>
+                    <h3>Algo Trader</h3>
+                    <p>
+                        Connected:
+                        <span class="status-indicator" style="color: #00c9a7;">● Live</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/strategies"><i class="fas fa-robot"></i> Algo Strategies</a></li>
+                <li><a href="/marketanalysis"><i class="fas fa-chart-bar"></i> Market Analysis</a></li>
+                <li><a href="/portfolio" class="active"><i class="fas fa-wallet"></i> Portfolio</a></li>
+                <li><a href="/tradehistory"><i class="fas fa-history"></i> Trade History</a></li>
+                <li><a href="/settings"><i class="fas fa-cogs"></i> Settings</a></li>
+                <li><a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h2><i class="fas fa-wallet"></i> Portfolio Management</h2>
+                <div class="header-actions">
+                    <button class="btn btn-refresh" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <button class="btn btn-outline" id="exportBtn">
+                        <i class="fas fa-download"></i> Export Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Client Selection -->
+            <div class="client-selector">
+                <div class="client-selector-header">
+                    <h3><i class="fas fa-users"></i> Select Client Accounts</h3>
+                    <div class="client-selector-controls">
+                        <div class="multi-select-container" id="clientMultiSelect">
+                            <button class="multi-select-button" id="clientMultiSelectButton">
+                                <span>Select Clients</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="multi-select-dropdown" id="clientDropdown">
+                                <div class="multi-select-search">
+                                    <input type="text" id="clientSearch" placeholder="Search clients...">
+                                </div>
+                                <div class="multi-select-items" id="clientList">
+                                    <!-- Clients will be loaded here -->
+                                    <div class="empty-state" style="padding: 20px;">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                        <p>Loading clients...</p>
+                                    </div>
+                                </div>
+                                <div class="multi-select-actions">
+                                    <button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.85rem;" id="selectAllBtn">
+                                        Select All
+                                    </button>
+                                    <button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.85rem;" id="clearAllBtn">
+                                        Clear All
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" id="loadPortfolioBtn">
+                            <i class="fas fa-chart-line"></i> Load Portfolio
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Selected Clients Display -->
+                <div id="selectedClientsInfo" style="margin-top: 10px;">
+                    <p style="color: #6c757d; font-size: 0.95rem; margin: 0;">
+                        <span id="selectedClientsCount">0</span> client(s) selected. 
+                        <a href="javascript:void(0)" id="toggleMarginDetails" style="color: var(--secondary); text-decoration: none;">
+                            <i class="fas fa-eye"></i> View margin details
+                        </a>
+                    </p>
+                </div>
+                
+                <!-- ENHANCED Client Margin Details -->
+                <div class="client-margin-details" id="clientMarginDetails">
+                    <div class="client-margin-header">
+                        <h4><i class="fas fa-chart-pie"></i> Client Margin Summary</h4>
+                        <button class="btn-refresh-margin" id="refreshMarginBtn">
+                            <i class="fas fa-sync-alt"></i> Refresh Margin
+                        </button>
+                    </div>
+                    
+                    <!-- Margin Summary Cards -->
+                    <div class="margin-summary-cards" id="marginSummaryCards">
+                        <div class="margin-summary-card total">
+                            <div class="margin-summary-label">Total Clients</div>
+                            <div class="margin-summary-value" id="totalClientsCount">0</div>
+                            <div class="margin-summary-subvalue">Selected</div>
+                        </div>
+                        <div class="margin-summary-card available">
+                            <div class="margin-summary-label">Total Available</div>
+                            <div class="margin-summary-value" id="totalAvailableMargin">₹ 0.00</div>
+                            <div class="margin-summary-subvalue">Across all clients</div>
+                        </div>
+                        <div class="margin-summary-card used">
+                            <div class="margin-summary-label">Total Used</div>
+                            <div class="margin-summary-value" id="totalUsedMargin">₹ 0.00</div>
+                            <div class="margin-summary-subvalue">Margin utilized</div>
+                        </div>
+                        <div class="margin-summary-card utilization">
+                            <div class="margin-summary-label">Avg Utilization</div>
+                            <div class="margin-summary-value" id="totalUtilization">0%</div>
+                            <div class="margin-summary-subvalue" id="utilizationStatus">Safe</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Client List -->
+                    <div class="client-margin-list" id="clientMarginList">
+                        <div class="no-clients-selected">
+                            <i class="fas fa-users-slash"></i>
+                            <p>No clients selected</p>
+                            <small>Select clients to view margin details</small>
+                        </div>
+                    </div>
+                    
+                    <!-- Footer Actions -->
+                    <div class="margin-actions">
+                        <div class="margin-timestamp">
+                            <i class="far fa-clock"></i>
+                            <span id="lastUpdateTime">Last updated: --</span>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.85rem;" onclick="exportMarginReport()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Summary Cards -->
+            <div class="portfolio-summary" id="portfolioSummary">
+                <div class="summary-card total-value">
+                    <div class="summary-card-header">
+                        <div>
+                            <div class="card-title">Total Portfolio Value</div>
+                            <div class="card-value">₹ 0.00</div>
+                            <div class="card-change change-neutral">
+                                <i class="fas fa-minus"></i> ₹ 0.00 (0.00%)
+                            </div>
+                        </div>
+                        <div class="card-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="summary-card day-pnl">
+                    <div class="summary-card-header">
+                        <div>
+                            <div class="card-title">Day's P&L</div>
+                            <div class="card-value">₹ 0.00</div>
+                            <div class="card-change change-neutral">
+                                <i class="fas fa-minus"></i> 0.00%
+                            </div>
+                        </div>
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="summary-card unrealized-pnl">
+                    <div class="summary-card-header">
+                        <div>
+                            <div class="card-title">Unrealized P&L</div>
+                            <div class="card-value">₹ 0.00</div>
+                            <div class="card-change change-neutral">
+                                <i class="fas fa-minus"></i> 0.00%
+                            </div>
+                        </div>
+                        <div class="card-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="summary-card margin-used">
+                    <div class="summary-card-header">
+                        <div>
+                            <div class="card-title">Margin Used</div>
+                            <div class="card-value">₹ 0.00</div>
+                            <div class="card-change">
+                                <span style="color: #6c757d;">Available: ₹ 0.00</span>
+                            </div>
+                        </div>
+                        <div class="card-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Charts -->
+            <div class="portfolio-charts" id="portfolioCharts">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-pie"></i> Asset Allocation</h3>
+                        <div class="chart-legend">
+                            <span style="color: #2d5aa0;">● Equity</span>
+                            <span style="color: #00c9a7;">● Derivatives</span>
+                            <span style="color: #f39c12;">● Commodities</span>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="allocationChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-bar"></i> P&L Trend (Last 7 Days)</h3>
+                        <div class="chart-legend">
+                            <span style="color: #2ecc71;">● Realized P&L</span>
+                            <span style="color: #3498db;">● Unrealized P&L</span>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="pnlTrendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Holdings Table -->
+            <div class="holdings-container" id="holdingsContainer">
+                <div class="section-header">
+                    <h3><i class="fas fa-list-alt"></i> Combined Holdings</h3>
+                    <div>
+                        <button class="btn btn-outline" id="filterBtn">
+                            <i class="fas fa-filter"></i> Filter
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="holdingsTable">
+                        <thead>
+                            <tr>
+                                <th>Client</th>
+                                <th>Instrument</th>
+                                <th>Qty</th>
+                                <th>Avg. Price</th>
+                                <th>LTP</th>
+                                <th>Current Value</th>
+                                <th>P&L</th>
+                                <th>P&L %</th>
+                                <th>Type</th>
+                            </tr>
+                        </thead>
+                        <tbody id="holdingsTableBody">
+                            <tr>
+                                <td colspan="9">
+                                    <div class="empty-state">
+                                        <i class="fas fa-box-open"></i>
+                                        <h4>No Holdings Found</h4>
+                                        <p>Select client accounts and load their portfolio to view holdings.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+ <script>
+        // ==================== GLOBAL VARIABLES ====================
+        let allocationChart = null;
+        let pnlTrendChart = null;
+        let selectedClients = new Set();
+        let allClients = [];
+        let marginDropdownOpen = false;
+        let marginDataCache = {};
+        let marginAutoRefreshInterval = null;
+
+        // ==================== DOM ELEMENTS ====================
+        const clientMultiSelectButton = document.getElementById('clientMultiSelectButton');
+        const clientDropdown = document.getElementById('clientDropdown');
+        const clientList = document.getElementById('clientList');
+        const clientSearch = document.getElementById('clientSearch');
+        const selectAllBtn = document.getElementById('selectAllBtn');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+        const loadPortfolioBtn = document.getElementById('loadPortfolioBtn');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const refreshMarginBtn = document.getElementById('refreshMarginBtn');
+        const exportBtn = document.getElementById('exportBtn');
+        const filterBtn = document.getElementById('filterBtn');
+        const toggleMarginDetails = document.getElementById('toggleMarginDetails');
+        const clientMarginDetails = document.getElementById('clientMarginDetails');
+        const clientMarginList = document.getElementById('clientMarginList');
+        const selectedClientsCount = document.getElementById('selectedClientsCount');
+        const selectedClientsInfo = document.getElementById('selectedClientsInfo');
+        const portfolioSummary = document.getElementById('portfolioSummary');
+        const holdingsTableBody = document.getElementById('holdingsTableBody');
+        const portfolioCharts = document.getElementById('portfolioCharts');
+        const holdingsContainer = document.getElementById('holdingsContainer');
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize toastr
+            toastr.options = {
+                positionClass: 'toast-top-right',
+                progressBar: true,
+                timeOut: 3000
+            };
+
+            // Load client list
+            loadClientList();
+
+            // Setup event listeners
+            setupEventListeners();
+
+            // Initialize margin display
+            setTimeout(initializeMarginDisplay, 1000);
+
+            // Setup margin change observer
+            setupMarginChangeObserver();
+        });
+
+        // ==================== EVENT LISTENERS SETUP ====================
+        function setupEventListeners() {
+            // Multi-select dropdown
+            if (clientMultiSelectButton) {
+                clientMultiSelectButton.addEventListener('click', function() {
+                    clientDropdown.classList.toggle('open');
+                    clientMultiSelectButton.classList.toggle('open');
+                });
+            }
+
+            // Client search
+            if (clientSearch) {
+                clientSearch.addEventListener('input', function() {
+                    filterClients(this.value);
+                });
+            }
+
+            // Select all / clear all buttons
+            if (selectAllBtn) selectAllBtn.addEventListener('click', selectAllClients);
+            if (clearAllBtn) clearAllBtn.addEventListener('click', clearAllSelections);
+
+            // Portfolio buttons
+            if (loadPortfolioBtn) loadPortfolioBtn.addEventListener('click', loadPortfolio);
+            if (refreshBtn) refreshBtn.addEventListener('click', loadPortfolio);
+            if (exportBtn) exportBtn.addEventListener('click', exportReport);
+            if (filterBtn) filterBtn.addEventListener('click', filterHoldings);
+
+            // Margin details
+            if (toggleMarginDetails) {
+                toggleMarginDetails.addEventListener('click', toggleMarginPanel);
+            }
+
+            if (refreshMarginBtn) {
+                refreshMarginBtn.addEventListener('click', refreshMarginData);
+            }
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(event) {
+                if (clientMultiSelectButton && clientDropdown && 
+                    !clientMultiSelectButton.contains(event.target) && 
+                    !clientDropdown.contains(event.target)) {
+                    clientDropdown.classList.remove('open');
+                    clientMultiSelectButton.classList.remove('open');
+                }
+            });
+        }
+
+        // ==================== CLIENT MANAGEMENT ====================
+        async function fetchClients() {
+            try {
+                const response = await fetch('/api/clients', {
+                    method: 'GET',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || 'Failed to fetch clients');
+                }
+
+                console.log('Clients fetched:', data.clients);
+                return data.clients;
+
+            } catch (error) {
+                console.error('Error fetching clients:', error);
+                toastr.error('Failed to load clients');
+                return [];
+            }
+        }
+
+        async function loadClientList() {
+            try {
+                allClients = await fetchClients();
+                
+                if (allClients.length === 0) {
+                    clientList.innerHTML = `
+                        <div class="empty-state" style="padding: 20px;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <p>No clients found</p>
+                            <small>Please add clients first</small>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let clientListHTML = '';
+                allClients.forEach(client => {
+                    const isSelected = selectedClients.has(client.id);
+                    clientListHTML += `
+                        <div class="multi-select-item">
+                            <input type="checkbox" id="client_${client.id}" 
+                                   value="${client.id}" 
+                                   ${isSelected ? 'checked' : ''}
+                                   onchange="toggleClientSelection('${client.id}', this.checked)">
+                            <span>${client.name}</span>
+                        </div>
+                    `;
+                });
+
+                clientList.innerHTML = clientListHTML;
+            } catch (error) {
+                console.error('Error loading client list:', error);
+            }
+        }
+
+        function toggleClientSelection(clientId, isChecked) {
+            if (isChecked) {
+                selectedClients.add(clientId);
+            } else {
+                selectedClients.delete(clientId);
+            }
+            
+            updateSelectedClientsDisplay();
+            
+            // Update margin details if panel is open
+            if (marginDropdownOpen) {
+                fetchMarginDetails(false);
+            }
+        }
+
+        function updateSelectedClientsDisplay() {
+            const count = selectedClients.size;
+            if (selectedClientsCount) {
+                selectedClientsCount.textContent = count;
+            }
+            
+            if (clientMultiSelectButton) {
+                if (count === 0) {
+                    clientMultiSelectButton.querySelector('span').textContent = 'Select Clients';
+                } else {
+                    const selectedNames = Array.from(selectedClients)
+                        .map(id => allClients.find(c => c.id === id)?.name)
+                        .filter(name => name)
+                        .join(', ');
+                    
+                    const displayText = selectedNames.length > 50 
+                        ? selectedNames.substring(0, 50) + '...' 
+                        : selectedNames;
+                    
+                    clientMultiSelectButton.querySelector('span').textContent = `${count} client(s) selected`;
+                    clientMultiSelectButton.title = displayText;
+                }
+            }
+            
+            if (selectedClientsInfo) {
+                if (count === 0) {
+                    selectedClientsInfo.querySelector('p').innerHTML = `
+                        <span id="selectedClientsCount">0</span> client(s) selected. 
+                        <a href="javascript:void(0)" id="toggleMarginDetails" style="color: var(--secondary); text-decoration: none;">
+                            <i class="fas fa-eye"></i> View margin details
+                        </a>
+                    `;
+                } else {
+                    selectedClientsInfo.querySelector('p').innerHTML = `
+                        <span id="selectedClientsCount">${count}</span> client(s) selected
+                        <a href="javascript:void(0)" id="toggleMarginDetails" style="color: var(--secondary); text-decoration: none;">
+                            <i class="fas fa-eye"></i> View margin details
+                        </a>
+                    `;
+                }
+                
+                // Re-attach event listener
+                const toggleLink = document.getElementById('toggleMarginDetails');
+                if (toggleLink) {
+                    toggleLink.addEventListener('click', toggleMarginPanel);
+                }
+            }
+        }
+
+        function selectAllClients() {
+            allClients.forEach(client => {
+                selectedClients.add(client.id);
+                const checkbox = document.getElementById(`client_${client.id}`);
+                if (checkbox) checkbox.checked = true;
+            });
+            updateSelectedClientsDisplay();
+            if (marginDropdownOpen) {
+                fetchMarginDetails(false);
+            }
+        }
+
+        function clearAllSelections() {
+            selectedClients.clear();
+            allClients.forEach(client => {
+                const checkbox = document.getElementById(`client_${client.id}`);
+                if (checkbox) checkbox.checked = false;
+            });
+            updateSelectedClientsDisplay();
+            if (marginDropdownOpen) {
+                fetchMarginDetails(false);
+            }
+        }
+
+        function filterClients(searchTerm) {
+            const items = clientList.querySelectorAll('.multi-select-item');
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchTerm.toLowerCase())) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // ==================== MARGIN MANAGEMENT ====================
+        function initializeMarginDisplay() {
+            const selectedClients = getSelectedClients();
+            if (selectedClients.length === 0) {
+                clearMarginDisplay();
+                return;
+            }
+            
+            loadMarginDetails();
+            startMarginAutoRefresh();
+        }
+
+        function clearMarginDisplay() {
+            if (clientMarginList) {
+                clientMarginList.innerHTML = `
+                    <div class="no-clients-selected">
+                        <i class="fas fa-users-slash"></i>
+                        <p>No clients selected</p>
+                        <small>Select clients to view margin details</small>
+                    </div>
+                `;
+            }
+            
+            updateTotalMarginDisplay(0, 0, 0);
+        }
+
+        async function loadMarginDetails() {
+            const selectedClients = getSelectedClients();
+            
+            if (selectedClients.length === 0) {
+                clearMarginDisplay();
+                return;
+            }
+            
+            try {
+                showMarginLoading();
+                
+                const requestData = {
+                    client_ids: selectedClients.map(id => parseInt(id)),
+                    refresh: false
+                };
+                
+                const response = await fetch('/api/margin-details', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(requestData)
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+                
+                updateMarginDisplay(data);
+                updateMarginCache(data.clients);
+                
+            } catch (error) {
+                console.error('Error loading margin details:', error);
+                showMarginError('Failed to load margin details: ' + error.message);
+            }
+        }
+
+        async function refreshMarginData() {
+            const selectedClients = getSelectedClients();
+            
+            if (selectedClients.length === 0) {
+                toastr.warning('Please select clients first');
+                return;
+            }
+            
+            try {
+                if (refreshMarginBtn) {
+                    const originalText = refreshMarginBtn.innerHTML;
+                    refreshMarginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+                    refreshMarginBtn.disabled = true;
+                    
+                    const requestData = {
+                        client_ids: selectedClients.map(id => parseInt(id)),
+                        refresh: true
+                    };
+                    
+                    const response = await fetch('/api/margin-details', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(requestData)
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+                    
+                    if (data.refreshed) {
+                        toastr.success('Margin data refreshed successfully');
+                    }
+                    
+                    updateMarginDisplay(data);
+                    updateMarginCache(data.clients);
+                    
+                    setTimeout(() => {
+                        if (refreshMarginBtn) {
+                            refreshMarginBtn.innerHTML = originalText;
+                            refreshMarginBtn.disabled = false;
+                        }
+                    }, 500);
+                }
+                
+            } catch (error) {
+                console.error('Error refreshing margin:', error);
+                toastr.error('Failed to refresh margin data: ' + error.message);
+                
+                if (refreshMarginBtn) {
+                    refreshMarginBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Refresh Margin';
+                    refreshMarginBtn.disabled = false;
+                }
+            }
+        }
+
+         function updateMarginDisplay(data) {
+            if (!clientMarginList || !data.clients) return;
+            
+            // Clear existing content
+            clientMarginList.innerHTML = '';
+            
+            if (data.clients.length === 0) {
+                clientMarginList.innerHTML = `
+                    <div class="no-clients-selected">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>No margin data found</p>
+                        <small>Click Refresh Margin to fetch live data</small>
+                    </div>
+                `;
+                updateTotalMarginDisplay(0, 0, 0);
+                return;
+            }
+            
+            // Calculate totals
+            let totalAvailable = 0;
+            let totalUsed = 0;
+            let totalClients = data.clients.length;
+            
+            // Create client items
+            data.clients.forEach(client => {
+                const availableMargin = client.available_margin || 0;
+                const usedMargin = client.used_margin || 0;
+                const balance = client.balance || 0;
+                const clientName = client.name || `Client ${client.id}`;
+                const lastUpdated = client.last_updated || 'Never';
+                
+                totalAvailable += availableMargin;
+                totalUsed += usedMargin;
+                
+                // Calculate utilization
+                const utilization = availableMargin > 0 ? 
+                    (usedMargin / availableMargin) * 100 : 0;
+                
+                // Get client initials for avatar
+                const initials = getInitials(clientName);
+                
+                // Determine status
+                const { statusClass, statusText, statusLabel } = getMarginStatus(utilization);
+                
+                // Create client margin item
+                const clientItem = document.createElement('div');
+                clientItem.className = `client-margin-item ${statusClass}`;
+                clientItem.dataset.clientId = client.id;
+                
+                clientItem.innerHTML = `
+                    <div class="client-avatar" title="${clientName}">
+                        ${initials}
+                    </div>
+                    <div class="client-info">
+                        <div class="client-name-row">
+                            <div class="client-name" title="${clientName}">
+                                ${clientName}
+                            </div>
+                            <span class="client-status ${statusClass}">${statusLabel}</span>
+                        </div>
+                        <div class="client-metrics">
+                            <div class="metric-item">
+                                <div class="metric-label">
+                                    <span>Available</span>
+                                    <span class="metric-value ${getValueClass(availableMargin)}">${formatCurrency(availableMargin)}</span>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar ${statusClass}" style="width: ${100 - utilization}%"></div>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">
+                                    <span>Used</span>
+                                    <span class="metric-value ${getValueClass(usedMargin, true)}">${formatCurrency(usedMargin)}</span>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar ${statusClass}" style="width: ${utilization}%"></div>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-label">
+                                    <span>Utilization</span>
+                                    <span class="metric-value ${statusClass}">${utilization.toFixed(1)}%</span>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar ${statusClass}" style="width: ${utilization}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.75rem; color: #6c757d; margin-top: 5px;">
+                            <i class="far fa-clock"></i> Updated: ${lastUpdated}
+                        </div>
+                    </div>
+                `;
+                
+                clientMarginList.appendChild(clientItem);
+            });
+               // Update total display
+            updateTotalMarginDisplay(totalAvailable, totalUsed, totalClients);
+            
+            // Update timestamp
+            if (data.timestamp) {
+                updateMarginTimestamp(data.timestamp);
+            }
+            
+            // Update summary cards
+            updateMarginSummaryCards(totalAvailable, totalUsed, totalClients);
+        }
+         function updateMarginSummaryCards(totalAvailable, totalUsed, totalClients) {
+            const totalClientsElement = document.getElementById('totalClientsCount');
+            const totalAvailableElement = document.getElementById('totalAvailableMargin');
+            const totalUsedElement = document.getElementById('totalUsedMargin');
+            const totalUtilizationElement = document.getElementById('totalUtilization');
+            const utilizationStatusElement = document.getElementById('utilizationStatus');
+            
+            if (!totalClientsElement || !totalAvailableElement || !totalUsedElement || !totalUtilizationElement || !utilizationStatusElement) {
+                return;
+            }
+            
+            // Format values
+            const formattedAvailable = formatCurrency(totalAvailable);
+            const formattedUsed = formatCurrency(totalUsed);
+            const totalUtilization = totalAvailable > 0 ? 
+                (totalUsed / totalAvailable) * 100 : 0;
+            
+            // Update elements
+            totalClientsElement.textContent = totalClients;
+            totalAvailableElement.textContent = formattedAvailable;
+            totalUsedElement.textContent = formattedUsed;
+            totalUtilizationElement.textContent = `${totalUtilization.toFixed(1)}%`;
+            
+            // Update utilization status
+            const { statusLabel } = getMarginStatus(totalUtilization);
+            utilizationStatusElement.textContent = statusLabel;
+            utilizationStatusElement.className = `margin-summary-subvalue ${getStatusClass(totalUtilization)}`;
+            
+            // Update color based on utilization
+            totalUtilizationElement.className = `margin-summary-value ${getStatusClass(totalUtilization)}`;
+        }
+
+
+
+         function updateTotalMarginDisplay(totalAvailable, totalUsed, totalClients) {
+            const totalAvailableElement = document.getElementById('totalAvailableMargin');
+            const totalUsedElement = document.getElementById('totalUsedMargin');
+            const totalUtilizationElement = document.getElementById('totalUtilization');
+            
+            if (!totalAvailableElement || !totalUsedElement || !totalUtilizationElement) {
+                return;
+            }
+            
+            const formattedAvailable = formatCurrency(totalAvailable);
+            const formattedUsed = formatCurrency(totalUsed);
+            const totalUtilization = totalAvailable > 0 ? 
+                (totalUsed / totalAvailable) * 100 : 0;
+            
+            totalAvailableElement.textContent = formattedAvailable;
+            totalUsedElement.textContent = formattedUsed;
+            totalUtilizationElement.textContent = `${totalUtilization.toFixed(1)}%`;
+            
+            // Update status
+            const { statusLabel } = getMarginStatus(totalUtilization);
+            const utilizationStatusElement = document.getElementById('utilizationStatus');
+            if (utilizationStatusElement) {
+                utilizationStatusElement.textContent = statusLabel;
+            }
+        }
+           function getInitials(name) {
+            return name
+                .split(' ')
+                .map(word => word[0])
+                .join('')
+                .toUpperCase()
+                .substring(0, 2);
+        }
+         function getValueClass(value, isUsed = false) {
+            if (isUsed) {
+                if (value > 500000) return 'critical';
+                if (value > 200000) return 'warning';
+                return 'positive';
+            }
+            return '';
+        }
+        function getStatusClass(utilization) {
+            if (utilization > 80) return 'critical';
+            if (utilization > 50) return 'warning';
+            return 'safe';
+        }
+
+        function getMarginStatus(utilization) {
+            let statusClass = 'safe';
+            let statusText = 'Safe';
+            let statusLabel = 'Safe';
+            
+            if (utilization > 80) {
+                statusClass = 'critical';
+                statusText = 'Critical';
+                statusLabel = 'High Risk';
+            } else if (utilization > 50) {
+                statusClass = 'warning';
+                statusText = 'Warning';
+                statusLabel = 'Monitor';
+            }
+            
+            return { statusClass, statusText, statusLabel };
+        }
+
+        function updateMarginTimestamp(timestamp) {
+            const lastUpdateElement = document.getElementById('lastUpdateTime');
+            if (lastUpdateElement) {
+                lastUpdateElement.textContent = `Last updated: ${timestamp}`;
+            }
+        }
+
+        function getMarginStatus(utilization) {
+            let statusClass = 'safe';
+            let statusText = 'Safe';
+            
+            if (utilization > 80) {
+                statusClass = 'critical';
+                statusText = 'Critical';
+            } else if (utilization > 50) {
+                statusClass = 'warning';
+                statusText = 'Warning';
+            }
+            
+            return { statusClass, statusText };
+        }
+
+        function showMarginLoading() {
+            if (clientMarginList) {
+                clientMarginList.innerHTML = `
+                    <div class="loading-margin">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading margin details...</p>
+                    </div>
+                `;
+            }
+        }
+
+        function showMarginError(message) {
+            if (clientMarginList) {
+                clientMarginList.innerHTML = `
+                    <div class="no-clients-selected" style="color: var(--danger);">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Error loading margin</p>
+                        <small>${message}</small>
+                        <button class="btn btn-outline" onclick="loadMarginDetails()" 
+                                style="margin-top: 10px; padding: 5px 10px; font-size: 0.8rem;">
+                            <i class="fas fa-redo"></i> Retry
+                        </button>
+                    </div>
+                `;
+            }
+        }
+         function exportMarginReport() {
+            toastr.info('Exporting margin report...');
+            // Add your export logic here
+        }
+
+        function updateMarginCache(clients) {
+            if (!clients) return;
+            
+            clients.forEach(client => {
+                marginDataCache[client.id] = {
+                    ...client,
+                    lastUpdated: new Date()
+                };
+            });
+        }
+
+        function getCachedMarginData(clientId) {
+            return marginDataCache[clientId];
+        }
+
+        function clearMarginCache() {
+            marginDataCache = {};
+        }
+
+        // ==================== AUTO-REFRESH ====================
+        function startMarginAutoRefresh(intervalMinutes = 5) {
+            stopMarginAutoRefresh();
+            
+            marginAutoRefreshInterval = setInterval(() => {
+                if (marginDropdownOpen) {
+                    const selectedClients = getSelectedClients();
+                    if (selectedClients.length > 0) {
+                        console.log('Auto-refreshing margin data...');
+                        loadMarginDetails();
+                    }
+                }
+            }, intervalMinutes * 60 * 1000);
+        }
+
+        function stopMarginAutoRefresh() {
+            if (marginAutoRefreshInterval) {
+                clearInterval(marginAutoRefreshInterval);
+                marginAutoRefreshInterval = null;
+            }
+        }
+
+        // ==================== MARGIN PANEL ====================
+        function toggleMarginPanel() {
+            if (!clientMarginDetails || !toggleMarginDetails) return;
+            
+            marginDropdownOpen = !marginDropdownOpen;
+            
+            if (marginDropdownOpen) {
+                clientMarginDetails.classList.add('open');
+                toggleMarginDetails.innerHTML = '<i class="fas fa-eye-slash"></i> Hide margin details';
+                initializeMarginDisplay();
+                startMarginAutoRefresh();
+            } else {
+                clientMarginDetails.classList.remove('open');
+                toggleMarginDetails.innerHTML = '<i class="fas fa-eye"></i> View margin details';
+                stopMarginAutoRefresh();
+            }
+        }
+
+        // ==================== OBSERVER FOR CLIENT CHANGES ====================
+        function setupMarginChangeObserver() {
+            const observer = new MutationObserver(() => {
+                const selectedClients = getSelectedClients();
+                if (selectedClients.length > 0) {
+                    clearTimeout(window.marginUpdateTimeout);
+                    window.marginUpdateTimeout = setTimeout(initializeMarginDisplay, 300);
+                } else {
+                    clearMarginDisplay();
+                }
+            });
+            
+            const multiSelectDropdown = document.querySelector('.multi-select-dropdown');
+            if (multiSelectDropdown) {
+                observer.observe(multiSelectDropdown, { 
+                    childList: true, 
+                    subtree: true 
+                });
+            }
+            
+            const multiSelectButton = document.querySelector('.multi-select-btn');
+            if (multiSelectButton) {
+                observer.observe(multiSelectButton, {
+                    characterData: true,
+                    subtree: true
+                });
+            }
+        }
+
+        // ==================== HELPER FUNCTIONS ====================
+        function getSelectedClients() {
+            return Array.from(selectedClients);
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+
+        // ==================== PORTFOLIO FUNCTIONS (PLACEHOLDER) ====================
+        async function loadPortfolio() {
+            if (selectedClients.size === 0) {
+                toastr.warning('Please select at least one client.');
+                return;
+            }
+
+            refreshBtn.classList.add('refreshing');
+            portfolioCharts.style.opacity = '0.7';
+            holdingsContainer.style.opacity = '0.7';
+
+            try {
+                // Replace with actual API call
+                const requestData = {
+                    client_ids: getSelectedClients()
+                };
+                
+                // Simulate API delay
+                setTimeout(() => {
+                    // Placeholder data
+                    updatePortfolioSummary({
+                        totalValue: 1250000,
+                        dayPnl: 1150,
+                        unrealizedPnl: 2800,
+                        marginUsed: 285000,
+                        marginAvailable: 1015000
+                    });
+
+                    // Placeholder holdings
+                    const holdings = [
+                        { clientName: 'Client 1', instrument: 'RELIANCE', qty: 50, avgPrice: 2450, ltp: 2480, type: 'Equity' },
+                        { clientName: 'Client 1', instrument: 'TCS', qty: 75, avgPrice: 3200, ltp: 3250, type: 'Equity' }
+                    ];
+                    
+                    updateHoldingsTable(holdings);
+                    
+                    // Placeholder charts
+                    createAllocationChart({
+                        allocation: { equity: 65, derivatives: 25, commodities: 10 }
+                    });
+                    
+                    createPnlTrendChart({
+                        pnlTrend: [
+                            { day: "Day 1", realized: 500, unrealized: 800 },
+                            { day: "Day 2", realized: 750, unrealized: 1200 },
+                            { day: "Day 3", realized: 300, unrealized: 600 }
+                        ]
+                    });
+
+                    refreshBtn.classList.remove('refreshing');
+                    portfolioCharts.style.opacity = '1';
+                    holdingsContainer.style.opacity = '1';
+                    
+                    toastr.success(`Portfolio loaded for ${selectedClients.size} client(s)`);
+                }, 1500);
+                
+            } catch (error) {
+                console.error('Error loading portfolio:', error);
+                toastr.error('Failed to load portfolio');
+                refreshBtn.classList.remove('refreshing');
+                portfolioCharts.style.opacity = '1';
+                holdingsContainer.style.opacity = '1';
+            }
+        }
+
+        function updatePortfolioSummary(data) {
+            const cards = portfolioSummary.querySelectorAll('.summary-card');
+            
+            if (cards.length === 0) return;
+            
+            // Total Portfolio Value
+            cards[0].querySelector('.card-value').textContent = formatCurrency(data.totalValue);
+            
+            // Day's P&L
+            const dayPnlCard = cards[1];
+            dayPnlCard.querySelector('.card-value').textContent = formatCurrency(data.dayPnl);
+            const dayPnlChangeEl = dayPnlCard.querySelector('.card-change');
+            const dayPnlPercent = data.totalValue > 0 ? (data.dayPnl/data.totalValue*100) : 0;
+            
+            if (data.dayPnl > 0) {
+                dayPnlChangeEl.innerHTML = `<i class="fas fa-arrow-up"></i> ${dayPnlPercent.toFixed(2)}%`;
+                dayPnlChangeEl.className = 'card-change change-positive';
+                dayPnlCard.querySelector('.card-value').style.color = 'var(--success)';
+            } else if (data.dayPnl < 0) {
+                dayPnlChangeEl.innerHTML = `<i class="fas fa-arrow-down"></i> ${Math.abs(dayPnlPercent).toFixed(2)}%`;
+                dayPnlChangeEl.className = 'card-change change-negative';
+                dayPnlCard.querySelector('.card-value').style.color = 'var(--danger)';
+            } else {
+                dayPnlChangeEl.innerHTML = `<i class="fas fa-minus"></i> 0.00%`;
+                dayPnlChangeEl.className = 'card-change change-neutral';
+                dayPnlCard.querySelector('.card-value').style.color = 'var(--dark-text)';
+            }
+            
+            // Unrealized P&L
+            const unrealizedPnlCard = cards[2];
+            unrealizedPnlCard.querySelector('.card-value').textContent = formatCurrency(data.unrealizedPnl);
+            const unrealizedPnlChangeEl = unrealizedPnlCard.querySelector('.card-change');
+            const unrealizedPnlPercent = data.totalValue > 0 ? (data.unrealizedPnl/data.totalValue*100) : 0;
+            
+            if (data.unrealizedPnl > 0) {
+                unrealizedPnlChangeEl.innerHTML = `<i class="fas fa-arrow-up"></i> ${unrealizedPnlPercent.toFixed(2)}%`;
+                unrealizedPnlChangeEl.className = 'card-change change-positive';
+                unrealizedPnlCard.querySelector('.card-value').style.color = 'var(--success)';
+            } else if (data.unrealizedPnl < 0) {
+                unrealizedPnlChangeEl.innerHTML = `<i class="fas fa-arrow-down"></i> ${Math.abs(unrealizedPnlPercent).toFixed(2)}%`;
+                unrealizedPnlChangeEl.className = 'card-change change-negative';
+                unrealizedPnlCard.querySelector('.card-value').style.color = 'var(--danger)';
+            } else {
+                unrealizedPnlChangeEl.innerHTML = `<i class="fas fa-minus"></i> 0.00%`;
+                unrealizedPnlChangeEl.className = 'card-change change-neutral';
+                unrealizedPnlCard.querySelector('.card-value').style.color = 'var(--dark-text)';
+            }
+            
+            // Margin Used
+            const marginUsedCard = cards[3];
+            marginUsedCard.querySelector('.card-value').textContent = formatCurrency(data.marginUsed);
+            marginUsedCard.querySelector('.card-change').innerHTML = `<span style="color: #6c757d;">Available: ${formatCurrency(data.marginAvailable)}</span>`;
+        }
+
+        function updateHoldingsTable(holdings) {
+            if (!holdings || holdings.length === 0) {
+                holdingsTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="9">
+                            <div class="empty-state">
+                                <i class="fas fa-box-open"></i>
+                                <h4>No Holdings Found</h4>
+                                <p>The selected clients have no current holdings.</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            let tableHTML = '';
+            
+            holdings.forEach(holding => {
+                const pnlData = calculatePnL(holding);
+                const pnlClass = pnlData.pnl > 0 ? 'pnl-positive' : (pnlData.pnl < 0 ? 'pnl-negative' : 'pnl-neutral');
+                const typeClass = holding.type === 'Equity' ? 'instrument-equity' : 
+                                 holding.type === 'Derivatives' ? 'instrument-derivatives' : 'instrument-commodities';
+                
+                tableHTML += `
+                    <tr>
+                        <td><strong>${holding.clientName}</strong></td>
+                        <td><strong>${holding.instrument}</strong></td>
+                        <td>${holding.qty}</td>
+                        <td>${formatCurrency(holding.avgPrice)}</td>
+                        <td>${formatCurrency(holding.ltp)}</td>
+                        <td>${formatCurrency(pnlData.currentValue)}</td>
+                        <td><span class="pnl-badge ${pnlClass}">${formatCurrency(pnlData.pnl)}</span></td>
+                        <td><span class="pnl-badge ${pnlClass}">${pnlData.pnlPercent.toFixed(2)}%</span></td>
+                        <td><span class="instrument-badge ${typeClass}">${holding.type}</span></td>
+                    </tr>
+                `;
+            });
+            
+            holdingsTableBody.innerHTML = tableHTML;
+        }
+
+        function calculatePnL(holding) {
+            const currentValue = holding.qty * holding.ltp;
+            const investment = holding.qty * holding.avgPrice;
+            const pnl = currentValue - investment;
+            const pnlPercent = (pnl / investment) * 100;
+            
+            return {
+                currentValue,
+                pnl,
+                pnlPercent
+            };
+        }
+
+        function createAllocationChart(client) {
+            const ctx = document.getElementById('allocationChart');
+            if (!ctx) return;
+            
+            const chartCtx = ctx.getContext('2d');
+            
+            if (allocationChart) {
+                allocationChart.destroy();
+            }
+            
+            allocationChart = new Chart(chartCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Equity', 'Derivatives', 'Commodities'],
+                    datasets: [{
+                        data: [client.allocation.equity, client.allocation.derivatives, client.allocation.commodities],
+                        backgroundColor: [
+                            '#2d5aa0',
+                            '#00c9a7',
+                            '#f39c12'
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.label}: ${context.parsed}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function createPnlTrendChart(client) {
+            const ctx = document.getElementById('pnlTrendChart');
+            if (!ctx) return;
+            
+            const chartCtx = ctx.getContext('2d');
+            
+            if (pnlTrendChart) {
+                pnlTrendChart.destroy();
+            }
+            
+            const days = client.pnlTrend.map(item => item.day);
+            const realizedData = client.pnlTrend.map(item => item.realized);
+            const unrealizedData = client.pnlTrend.map(item => item.unrealized);
+            
+            pnlTrendChart = new Chart(chartCtx, {
+                type: 'line',
+                data: {
+                    labels: days,
+                    datasets: [
+                        {
+                            label: 'Realized P&L',
+                            data: realizedData,
+                            borderColor: '#2ecc71',
+                            backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: 'Unrealized P&L',
+                            data: unrealizedData,
+                            borderColor: '#3498db',
+                            backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                            tension: 0.3,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${formatCurrency(context.parsed.y)}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '₹' + value;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ==================== UTILITY FUNCTIONS ====================
+        function exportReport() {
+            toastr.info('Export functionality coming soon');
+        }
+
+        function filterHoldings() {
+            toastr.info('Filter functionality coming soon');
+        }
+
+        // ==================== GLOBAL EXPORTS ====================
+        window.toggleClientSelection = toggleClientSelection;
+        window.initializeMarginDisplay = initializeMarginDisplay;
+        window.loadMarginDetails = loadMarginDetails;
+        window.refreshMarginData = refreshMarginData;
+        window.toggleMarginPanel = toggleMarginPanel;
+        window.loadPortfolio = loadPortfolio;
+
+        // ==================== ADDITIONAL CSS ====================
+        const marginStatusStyles = `
+        .margin-value.safe {
+            color: var(--success);
+        }
+
+        .margin-value.warning {
+            color: var(--warning);
+        }
+
+        .margin-value.critical {
+            color: var(--danger);
+        }
+
+        .loading-margin {
+            text-align: center;
+            padding: 20px;
+            color: #4a5568;
+            font-style: italic;
+        }
+
+        .margin-timestamp {
+            font-size: 0.8rem !important;
+            color: #718096 !important;
+            margin-top: 10px !important;
+            padding-top: 10px !important;
+            border-top: 1px solid #e2e8f0 !important;
+        }
+        `;
+
+        // Add styles to document
+        const styleSheet = document.createElement("style");
+        styleSheet.textContent = marginStatusStyles;
+        document.head.appendChild(styleSheet);
+
+    </script>
+</body>
+</html>

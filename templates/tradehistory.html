@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade History | Alice Blue Algo Trading</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <style>
+        .user-info-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .user-info {
+            cursor: pointer;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d5aa0;
+            --accent: #00c9a7;
+            --danger: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --light-bg: #f8f9fa;
+            --dark-text: #333;
+            --light-text: #fff;
+            --border-color: #e1e5eb;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--light-text);
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-container i {
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            padding: 1.5rem 0;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: var(--dark-text);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: rgba(45, 90, 160, 0.1);
+            color: var(--secondary);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .sidebar-menu i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Control Panel */
+        .control-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 2rem;
+        }
+
+        .control-row {
+            display: flex;
+            gap: 20px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+            min-width: 200px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(45, 90, 160, 0.1);
+        }
+
+        select.form-control {
+            cursor: pointer;
+            background-color: white;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* Summary Cards */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            border-top: 4px solid;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .summary-card.total-trades {
+            border-top-color: var(--secondary);
+        }
+
+        .summary-card.total-volume {
+            border-top-color: var(--success);
+        }
+
+        .summary-card.total-value {
+            border-top-color: var(--accent);
+        }
+
+        .summary-card.avg-trade {
+            border-top-color: var(--warning);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .total-trades .card-icon { 
+            background: #e3f2fd; 
+            color: #1976d2; 
+        }
+        .total-volume .card-icon { 
+            background: #f3e5f5; 
+            color: #7b1fa2; 
+        }
+        .total-value .card-icon { 
+            background: #e8f5e9; 
+            color: #388e3c; 
+        }
+        .avg-trade .card-icon { 
+            background: #fff3e0; 
+            color: #f57c00; 
+        }
+        
+        .card-title h3 {
+            margin: 0;
+            font-size: 1rem;
+            color: #495057;
+        }
+
+        .card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .card-subtitle {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+
+        /* Trade History Table */
+        .trade-history-table {
+            background: white;
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .section-header h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+        }
+
+        .section-header h3 i {
+            color: var(--secondary);
+        }
+
+        .section-header .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-refresh {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-refresh:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-refresh.refreshing i {
+            animation: spin 1s linear infinite;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .export-buttons .btn {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .table-container table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        .table-container thead {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .table-container th {
+            padding: 14px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: white;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .table-container th:first-child {
+            border-radius: 8px 0 0 0;
+        }
+
+        .table-container th:last-child {
+            border-radius: 0 8px 0 0;
+        }
+
+        .table-container td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+            color: #333;
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+
+        .table-container tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .table-container tbody tr:hover {
+            background-color: #f8f9fa;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Status badges */
+        .side-badge {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .side-buy {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .side-sell {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .product-badge {
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+        
+        .product-nrml {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .product-mis {
+            background-color: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        /* Empty state */
+        .empty-trades {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .empty-trades i {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #dee2e6;
+        }
+
+        .empty-trades h4 {
+            margin: 10px 0;
+            color: #495057;
+        }
+        
+        .empty-trades p {
+            color: #6c757d;
+            font-size: 0.95rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Loading state */
+        .loading-trades {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--primary);
+        }
+
+        .loading-trades i {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        /* Pagination */
+        .pagination-container {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 0;
+        }
+
+        .pagination-container .btn {
+            padding: 6px 12px;
+            font-size: 0.9rem;
+        }
+
+        .page-info {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        /* Filters */
+        .filter-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-row .form-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 220px;
+            }
+            
+            .main-content {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .sidebar-menu li {
+                flex: 1;
+                min-width: 150px;
+            }
+            
+            .control-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .form-group {
+                width: 100%;
+                min-width: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .summary-cards {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .nav-links a {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .trade-history-table {
+                padding: 1.2rem;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+            }
+            
+            .section-header .header-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .export-buttons {
+                width: 100%;
+            }
+            
+            .export-buttons .btn {
+                flex: 1;
+                justify-content: center;
+            }
+            
+            .btn-refresh {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .table-container th, 
+            .table-container td {
+                padding: 10px 8px;
+                font-size: 0.85rem;
+            }
+            
+            .empty-trades {
+                padding: 40px 15px;
+            }
+            
+            .empty-trades i {
+                font-size: 36px;
+            }
+            
+            .card-value {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <i class="fas fa-chart-line"></i>
+            <div class="logo-text">
+                <h1>Alice Blue Algo Trading</h1>
+            </div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/strategies">Algo Strategies</a>
+            <a href="/market">Market</a>
+            <a href="/portfolio">Portfolio</a>
+            <a href="/tradehistory" class="active">Trade History</a>
+        </div>
+        
+        <a href="/settings" class="user-info-link">
+            <div class="user-info">
+                <div class="user-avatar">AB</div>
+                <div>
+                    <h3>Algo Trader</h3>
+                    <p>
+                        Connected:
+                        <span class="status-indicator" style="color: #00c9a7;">● Live</span>
+                    </p>
+                </div>
+            </div>
+        </a>
+
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/strategies"><i class="fas fa-robot"></i> Algo Strategies</a></li>
+                <li><a href="/marketanalysis"><i class="fas fa-chart-bar"></i> Market Analysis</a></li>
+                <li><a href="#"><i class="fas fa-wallet"></i> Portfolio</a></li>
+                <li><a href="/tradehistory" class="active"><i class="fas fa-history"></i> Trade History</a></li>
+                <li><a href="/settings"><i class="fas fa-cogs"></i> Settings</a></li>
+                <li><a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h2><i class="fas fa-history"></i> Trade History</h2>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="control-row">
+                    <div class="form-group">
+                        <label class="form-label" for="clientSelect">Select Client</label>
+                        <select class="form-control" id="clientSelect">
+                            <option value="">-- Select Client --</option>
+                            <!-- Client options will be dynamically loaded -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="dateRange">Date Range</label>
+                        <select class="form-control" id="dateRange">
+                            <option value="TODAY">Today</option>
+                            <option value="WEEK">This Week</option>
+                            <option value="MONTH">This Month</option>
+                            <option value="ALL">All Time</option>
+                            <option value="CUSTOM">Custom Range</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" id="customDateRange" style="display: none;">
+                        <div style="display: flex; gap: 10px;">
+                            <div style="flex: 1;">
+                                <label class="form-label" for="startDate">From</label>
+                                <input type="date" class="form-control" id="startDate">
+                            </div>
+                            <div style="flex: 1;">
+                                <label class="form-label" for="endDate">To</label>
+                                <input type="date" class="form-control" id="endDate">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button class="btn btn-primary" onclick="loadTradeHistory()" id="loadTradesBtn">
+                            <i class="fas fa-search"></i> Load Trades
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Filters Row -->
+                <div class="filter-row" id="filterRow" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label" for="symbolFilter">Symbol Filter</label>
+                        <input type="text" class="form-control" id="symbolFilter" placeholder="Enter symbol...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="sideFilter">Side Filter</label>
+                        <select class="form-control" id="sideFilter">
+                            <option value="">All Sides</option>
+                            <option value="BUY">Buy</option>
+                            <option value="SELL">Sell</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="exchangeFilter">Exchange Filter</label>
+                        <select class="form-control" id="exchangeFilter">
+                            <option value="">All Exchanges</option>
+                            <option value="NSE">NSE</option>
+                            <option value="BSE">BSE</option>
+                            <option value="MCX">MCX</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button class="btn btn-primary" onclick="applyFilters()" style="align-self: flex-end;">
+                            <i class="fas fa-filter"></i> Apply Filters
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="summary-cards">
+                <div class="summary-card total-trades">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div class="card-title">
+                            <h3>Total Trades</h3>
+                            <p class="card-subtitle">All executed trades</p>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalTrades">0</div>
+                </div>
+                
+                <div class="summary-card total-volume">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                        <div class="card-title">
+                            <h3>Total Volume</h3>
+                            <p class="card-subtitle">Total quantity traded</p>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalVolume">0</div>
+                </div>
+                
+                <div class="summary-card total-value">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <div class="card-title">
+                            <h3>Total Value</h3>
+                            <p class="card-subtitle">Total trade value</p>
+                        </div>
+                    </div>
+                    <div class="card-value" id="totalValue">₹0</div>
+                </div>
+                
+                <div class="summary-card avg-trade">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-title">
+                            <h3>Avg. Trade Size</h3>
+                            <p class="card-subtitle">Average quantity per trade</p>
+                        </div>
+                    </div>
+                    <div class="card-value" id="avgTradeSize">0</div>
+                </div>
+            </div>
+
+            <!-- Trade History Table -->
+            <div class="trade-history-table">
+                <div class="section-header">
+                    <h3><i class="fas fa-list"></i> Trade History</h3>
+                    <div class="header-actions">
+                        <div class="export-buttons" id="exportButtons" style="display: none;">
+                            <button class="btn btn-success" onclick="exportToCSV()">
+                                <i class="fas fa-file-csv"></i> CSV
+                            </button>
+                            <button class="btn btn-success" onclick="exportToExcel()" style="background-color: #217346;">
+                                <i class="fas fa-file-excel"></i> Excel
+                            </button>
+                        </div>
+                        <button class="btn-refresh" onclick="loadTradeHistory()" id="refreshBtn">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Order ID</th>
+                                <th>Symbol</th>
+                                <th>Side</th>
+                                <th>Quantity</th>
+                                <th>Avg. Price</th>
+                                <th>Value</th>
+                                <th>Exchange</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tradesTableBody">
+                            <!-- Trades will be populated here -->
+                            <tr>
+                                <td colspan="8" class="empty-trades">
+                                    <i class="fas fa-history"></i>
+                                    <h4>No trades found</h4>
+                                    <p>Select a client and load trade history to view trades</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Pagination will be added here dynamically -->
+                <div id="paginationContainer"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toastr JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    
+    <script>
+        // ==================== GLOBAL VARIABLES ====================
+        let allTrades = [];
+        let filteredTrades = [];
+        let currentPage = 1;
+        const itemsPerPage = 50;
+        
+        // ==================== DOM CONTENT LOADED ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load clients dropdown
+            loadClients();
+            
+            // Set default date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('startDate').value = today;
+            document.getElementById('endDate').value = today;
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Initialize Toastr
+            toastr.options = {
+                "closeButton": true,
+                "progressBar": true,
+                "positionClass": "toast-top-right",
+                "timeOut": "5000"
+            };
+        });
+        
+        // ==================== EVENT LISTENERS ====================
+        function setupEventListeners() {
+            // Date range toggle
+            const dateRangeSelect = document.getElementById('dateRange');
+            const customDateRange = document.getElementById('customDateRange');
+            
+            dateRangeSelect.addEventListener('change', function() {
+                if (this.value === 'CUSTOM') {
+                    customDateRange.style.display = 'block';
+                } else {
+                    customDateRange.style.display = 'none';
+                }
+            });
+            
+            // Auto-load trades when client is selected
+            const clientSelect = document.getElementById('clientSelect');
+            clientSelect.addEventListener('change', function() {
+                if (this.value) {
+                    loadTradeHistory();
+                }
+            });
+            
+            // Filter input listeners
+            document.getElementById('symbolFilter')?.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') applyFilters();
+            });
+            
+            // Load trades when filters change
+            ['sideFilter', 'exchangeFilter'].forEach(id => {
+                document.getElementById(id)?.addEventListener('change', applyFilters);
+            });
+        }
+        
+        // ==================== LOAD CLIENTS ====================
+        async function loadClients() {
+            try {
+                const response = await fetch('/api/clients');
+                if (!response.ok) {
+                    throw new Error('Failed to load clients');
+                }
+                
+                const data = await response.json();
+                const clientSelect = document.getElementById('clientSelect');
+                
+                // Clear existing options
+                clientSelect.innerHTML = '<option value="">-- Select Client --</option>';
+                
+                // Add client options
+                if (data.success && data.clients) {
+                    data.clients.forEach(client => {
+                        const option = document.createElement('option');
+                        option.value = client.id;
+                        option.textContent = `${client.name} (ID: ${client.id})`;
+                        clientSelect.appendChild(option);
+                    });
+                } else {
+                    throw new Error(data.message || 'No clients found');
+                }
+                
+            } catch (error) {
+                console.error('Error loading clients:', error);
+                toastr.error('Failed to load clients: ' + error.message);
+            }
+        }
+        
+        // ==================== FORMATTING FUNCTIONS ====================
+        function formatDateForDisplay(dateStr) {
+            try {
+                if (dateStr.includes('-')) {
+                    const parts = dateStr.split('-');
+                    if (parts[0].length === 4) {
+                        // YYYY-MM-DD format
+                        const date = new Date(dateStr);
+                        return date.toLocaleDateString('en-IN', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric'
+                        });
+                    } else {
+                        // DD-MM-YYYY format
+                        const [day, month, year] = parts;
+                        const date = new Date(`${year}-${month}-${day}`);
+                        return date.toLocaleDateString('en-IN', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric'
+                        });
+                    }
+                }
+            } catch (e) {
+                console.error('Error formatting date:', e);
+            }
+            return dateStr;
+        }
+
+        function formatTimeForDisplay(timeStr) {
+            try {
+                if (timeStr && timeStr.includes(':')) {
+                    const [hours, minutes, seconds] = timeStr.split(':');
+                    const hour = parseInt(hours);
+                    const ampm = hour >= 12 ? 'PM' : 'AM';
+                    const displayHour = hour % 12 || 12;
+                    return `${displayHour}:${minutes} ${ampm}`;
+                }
+            } catch (e) {
+                console.error('Error formatting time:', e);
+            }
+            return timeStr || '--:--';
+        }
+        
+        // ==================== LOAD TRADE HISTORY ====================
+        async function loadTradeHistory() {
+    const clientId = document.getElementById('clientSelect').value;
+    
+    if (!clientId) {
+        toastr.warning('Please select a client first');
+        return;
+    }
+    
+    // Show loading state
+    showLoadingState();
+    
+    try {
+        // Build API URL with parameters
+        const dateRange = document.getElementById('dateRange').value;
+        const startDate = document.getElementById('startDate').value;
+        const endDate = document.getElementById('endDate').value;
+        
+        let apiUrl = `/api/trade-history?client_id=${encodeURIComponent(clientId)}`;
+        
+        if (dateRange === 'CUSTOM' && startDate && endDate) {
+            apiUrl += `&start_date=${startDate}&end_date=${endDate}`;
+            apiUrl += `&date_range=CUSTOM`;
+        } else if (dateRange !== 'ALL') {
+            apiUrl += `&date_range=${dateRange}`;
+        }
+        
+        console.log('Fetching from:', apiUrl);
+        const response = await fetch(apiUrl);
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        console.log('Trade history data with debug:', data);
+        
+        if (data.success) {
+            allTrades = data.trades || [];
+            filteredTrades = [...allTrades];
+            
+            // Show filters
+            document.getElementById('filterRow').style.display = 'flex';
+            
+            updateTradeDisplay();
+            updateSummaryCards(data.summary || {});
+            updatePagination();
+            
+            const debugMsg = data.debug_info ? 
+                `Debug: raw=${data.debug_info.raw_trades_count}, grouped=${data.debug_info.grouped_orders}, filtered=${data.debug_info.filtered_trades}` : 
+                '';
+            
+            toastr.success(`Loaded ${allTrades.length} trades for ${data.client_name || 'Client'} ${debugMsg}`);
+        } else {
+            throw new Error(data.message || 'Failed to load trades');
+        }
+        
+    } catch (error) {
+        console.error('Error loading trade history:', error);
+        toastr.error('Error: ' + error.message);
+        showEmptyState();
+    } finally {
+        // Enable refresh button
+        const refreshBtn = document.getElementById('refreshBtn');
+        if (refreshBtn) {
+            refreshBtn.classList.remove('refreshing');
+            refreshBtn.disabled = false;
+        }
+        
+        // Show export buttons if there are trades
+        if (allTrades.length > 0) {
+            document.getElementById('exportButtons').style.display = 'flex';
+        }
+    }
+        }
+        
+        // ==================== FILTER FUNCTIONS ====================
+        function applyFilters() {
+            const symbolFilter = document.getElementById('symbolFilter').value.toLowerCase();
+            const sideFilter = document.getElementById('sideFilter').value;
+            const exchangeFilter = document.getElementById('exchangeFilter').value;
+            
+            filteredTrades = allTrades.filter(trade => {
+                // Symbol filter
+                if (symbolFilter && !trade.symbol.toLowerCase().includes(symbolFilter)) {
+                    return false;
+                }
+                
+                // Side filter
+                if (sideFilter && trade.side !== sideFilter) {
+                    return false;
+                }
+                
+                // Exchange filter
+                if (exchangeFilter && trade.exchange !== exchangeFilter) {
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            currentPage = 1;
+            updateTradeDisplay();
+            updateSummaryCardsFromFiltered();
+            updatePagination();
+            
+            if (filteredTrades.length !== allTrades.length) {
+                toastr.info(`Showing ${filteredTrades.length} of ${allTrades.length} trades after filtering`);
+            }
+        }
+        
+        // ==================== UPDATE TRADE DISPLAY ====================
+        function updateTradeDisplay() {
+            const tableBody = document.getElementById('tradesTableBody');
+            const tradesToShow = getCurrentPageTrades();
+            
+            if (!tableBody) return;
+            
+            // Clear table
+            tableBody.innerHTML = '';
+            
+            if (tradesToShow.length === 0) {
+                showEmptyState();
+                return;
+            }
+            
+            // Populate table with trades
+            tradesToShow.forEach(trade => {
+                const row = document.createElement('tr');
+                
+                // Format date and time
+                const dateStr = formatDateForDisplay(trade.date);
+                const timeStr = formatTimeForDisplay(trade.time);
+                
+                // Calculate trade value
+                const tradeValue = (trade.quantity * trade.avg_price);
+                
+                // Determine side badge class
+                const sideClass = trade.side === 'BUY' ? 'side-buy' : 'side-sell';
+                
+                // Determine product type
+                const product = trade.product || 'MIS';
+                const productClass = product === 'NRML' ? 'product-nrml' : 'product-mis';
+                
+                row.innerHTML = `
+                    <td>
+                        <div style="font-weight: 600; color: #2c3e50;">${dateStr}</div>
+                        <div style="font-size: 0.85rem; color: #6c757d;">${timeStr}</div>
+                    </td>
+                    <td>
+                        <code style="font-family: monospace; background: #f8f9fa; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem;">
+                            ${trade.order_id || 'N/A'}
+                        </code>
+                    </td>
+                    <td>
+                        <div style="font-weight: 700; color: var(--primary);">${trade.symbol}</div>
+                        <div style="font-size: 0.85rem; color: #6c757d; margin-top: 2px;">
+                            <span class="product-badge ${productClass}">
+                                ${product}
+                            </span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="side-badge ${sideClass}">${trade.side}</span>
+                    </td>
+                    <td style="text-align: right; font-weight: 600;">
+                        ${trade.quantity.toLocaleString()}
+                        ${trade.fill_count > 1 ? `<div style="font-size: 0.75rem; color: #6c757d;">(${trade.fill_count} fills)</div>` : ''}
+                    </td>
+                    <td style="text-align: right;">
+                        <div style="font-weight: 600; color: #2c3e50;">
+                            ₹${trade.avg_price.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                        </div>
+                    </td>
+                    <td style="text-align: right; font-weight: 700; color: var(--primary);">
+                        ₹${tradeValue.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                    </td>
+                    <td>
+                        <span style="background: #e3f2fd; color: var(--secondary); padding: 4px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: 500;">
+                            ${trade.exchange || 'NSE'}
+                        </span>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+        
+        function getCurrentPageTrades() {
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            return filteredTrades.slice(startIndex, endIndex);
+        }
+        
+        // ==================== UPDATE SUMMARY CARDS ====================
+        function updateSummaryCards(summary) {
+            // Update total trades
+            document.getElementById('totalTrades').textContent = 
+                (summary.total_trades || allTrades.length).toLocaleString();
+            
+            // Update total volume
+            document.getElementById('totalVolume').textContent = 
+                (summary.total_volume || allTrades.reduce((sum, t) => sum + t.quantity, 0)).toLocaleString();
+            
+            // Update total value
+            const totalValue = summary.total_value || allTrades.reduce((sum, t) => sum + (t.quantity * t.avg_price), 0);
+            document.getElementById('totalValue').textContent = 
+                '₹' + totalValue.toLocaleString('en-IN', {minimumFractionDigits: 0, maximumFractionDigits: 0});
+            
+            // Update average trade size
+            const avgSize = allTrades.length > 0 ? 
+                (summary.total_volume || allTrades.reduce((sum, t) => sum + t.quantity, 0)) / allTrades.length : 0;
+            document.getElementById('avgTradeSize').textContent = 
+                Math.round(avgSize).toLocaleString();
+        }
+        
+        function updateSummaryCardsFromFiltered() {
+            const totalTrades = filteredTrades.length;
+            const totalVolume = filteredTrades.reduce((sum, t) => sum + t.quantity, 0);
+            const totalValue = filteredTrades.reduce((sum, t) => sum + (t.quantity * t.avg_price), 0);
+            const avgSize = totalTrades > 0 ? totalVolume / totalTrades : 0;
+            
+            document.getElementById('totalTrades').textContent = totalTrades.toLocaleString();
+            document.getElementById('totalVolume').textContent = totalVolume.toLocaleString();
+            document.getElementById('totalValue').textContent = '₹' + totalValue.toLocaleString('en-IN', {minimumFractionDigits: 0, maximumFractionDigits: 0});
+            document.getElementById('avgTradeSize').textContent = Math.round(avgSize).toLocaleString();
+        }
+        
+        // ==================== PAGINATION ====================
+        function updatePagination() {
+            const paginationContainer = document.getElementById('paginationContainer');
+            const totalPages = Math.ceil(filteredTrades.length / itemsPerPage);
+            
+            if (filteredTrades.length <= itemsPerPage) {
+                paginationContainer.innerHTML = '';
+                return;
+            }
+            
+            let paginationHTML = `
+                <div class="pagination-container">
+                    <button class="btn btn-primary" onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    
+                    <span class="page-info">
+                        Page ${currentPage} of ${totalPages} (${filteredTrades.length} trades)
+                    </span>
+                    
+                    <button class="btn btn-primary" onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            `;
+            
+            paginationContainer.innerHTML = paginationHTML;
+        }
+        
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredTrades.length / itemsPerPage);
+            if (page < 1 || page > totalPages) return;
+            
+            currentPage = page;
+            updateTradeDisplay();
+            updatePagination();
+            
+            // Scroll to top of table
+            document.querySelector('.table-container').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // ==================== UI STATES ====================
+        function showLoadingState() {
+            const tableBody = document.getElementById('tradesTableBody');
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="8" class="loading-trades">
+                        <i class="fas fa-spinner fa-spin"></i> Loading trade history...
+                    </td>
+                </tr>
+            `;
+            
+            // Disable refresh button
+            const refreshBtn = document.getElementById('refreshBtn');
+            if (refreshBtn) {
+                refreshBtn.classList.add('refreshing');
+                refreshBtn.disabled = true;
+            }
+            
+            // Disable load trades button
+            const loadTradesBtn = document.getElementById('loadTradesBtn');
+            if (loadTradesBtn) {
+                loadTradesBtn.disabled = true;
+                loadTradesBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+            }
+            
+            // Hide export buttons
+            document.getElementById('exportButtons').style.display = 'none';
+            
+            // Reset summary cards
+            document.getElementById('totalTrades').textContent = '0';
+            document.getElementById('totalVolume').textContent = '0';
+            document.getElementById('totalValue').textContent = '₹0';
+            document.getElementById('avgTradeSize').textContent = '0';
+        }
+        
+        function showEmptyState() {
+            const tableBody = document.getElementById('tradesTableBody');
+            if (!tableBody) return;
+            
+            const clientSelect = document.getElementById('clientSelect');
+            const selectedClient = clientSelect.options[clientSelect.selectedIndex]?.text || '';
+            
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="8" class="empty-trades">
+                        <i class="fas fa-inbox"></i>
+                        <h4>No trades found</h4>
+                        <p>${selectedClient ? `No trades found for ${selectedClient}` : 'Select a client to view trade history'}</p>
+                        <p style="font-size: 0.9rem; margin-top: 10px; color: #6c757d;">
+                            Trades will appear here once orders are executed
+                        </p>
+                    </td>
+                </tr>
+            `;
+            
+            // Enable buttons
+            const refreshBtn = document.getElementById('refreshBtn');
+            if (refreshBtn) {
+                refreshBtn.classList.remove('refreshing');
+                refreshBtn.disabled = false;
+            }
+            
+            const loadTradesBtn = document.getElementById('loadTradesBtn');
+            if (loadTradesBtn) {
+                loadTradesBtn.disabled = false;
+                loadTradesBtn.innerHTML = '<i class="fas fa-search"></i> Load Trades';
+            }
+            
+            // Hide export buttons
+            document.getElementById('exportButtons').style.display = 'none';
+            
+            // Clear pagination
+            document.getElementById('paginationContainer').innerHTML = '';
+        }
+        
+        // ==================== EXPORT FUNCTIONS ====================
+        function exportToCSV() {
+            if (filteredTrades.length === 0) {
+                toastr.warning('No trades to export');
+                return;
+            }
+            
+            try {
+                // Create CSV content
+                const headers = ['Date', 'Time', 'Order ID', 'Symbol', 'Side', 'Quantity', 'Avg Price', 'Value', 'Exchange', 'Product'];
+                const csvRows = [headers.join(',')];
+                
+                filteredTrades.forEach(trade => {
+                    const row = [
+                        trade.date,
+                        trade.time,
+                        `"${trade.order_id}"`,
+                        trade.symbol,
+                        trade.side,
+                        trade.quantity,
+                        trade.avg_price,
+                        (trade.quantity * trade.avg_price).toFixed(2),
+                        trade.exchange || 'NSE',
+                        trade.product || 'MIS'
+                    ];
+                    csvRows.push(row.join(','));
+                });
+                
+                const csvContent = csvRows.join('\n');
+                const clientName = document.getElementById('clientSelect').options[document.getElementById('clientSelect').selectedIndex].text;
+                const filename = `trade_history_${clientName.replace(/[^a-z0-9]/gi, '_').toLowerCase()}_${new Date().toISOString().slice(0,10)}.csv`;
+                
+                // Create download link
+                const blob = new Blob(['\ufeff' + csvContent], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+                
+                link.setAttribute('href', url);
+                link.setAttribute('download', filename);
+                link.style.visibility = 'hidden';
+                
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                toastr.success('CSV export completed');
+                
+            } catch (error) {
+                console.error('Error exporting CSV:', error);
+                toastr.error('Failed to export CSV');
+            }
+        }
+        
+        function exportToExcel() {
+            if (filteredTrades.length === 0) {
+                toastr.warning('No trades to export');
+                return;
+            }
+            
+            try {
+                // For Excel export, we can create an HTML table and copy it
+                // or use a library like SheetJS. For simplicity, we'll use CSV with .xlsx extension
+                const headers = ['Date', 'Time', 'Order ID', 'Symbol', 'Side', 'Quantity', 'Avg Price', 'Value', 'Exchange', 'Product'];
+                const csvRows = [headers.join('\t')]; // Use tab separator for Excel
+                
+                filteredTrades.forEach(trade => {
+                    const row = [
+                        trade.date,
+                        trade.time,
+                        trade.order_id,
+                        trade.symbol,
+                        trade.side,
+                        trade.quantity,
+                        trade.avg_price,
+                        (trade.quantity * trade.avg_price).toFixed(2),
+                        trade.exchange || 'NSE',
+                        trade.product || 'MIS'
+                    ];
+                    csvRows.push(row.join('\t'));
+                });
+                
+                const excelContent = csvRows.join('\n');
+                const clientName = document.getElementById('clientSelect').options[document.getElementById('clientSelect').selectedIndex].text;
+                const filename = `trade_history_${clientName.replace(/[^a-z0-9]/gi, '_').toLowerCase()}_${new Date().toISOString().slice(0,10)}.xls`;
+                
+                // Create download link
+                const blob = new Blob(['\ufeff' + excelContent], { type: 'application/vnd.ms-excel;charset=utf-8' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+                
+                link.setAttribute('href', url);
+                link.setAttribute('download', filename);
+                link.style.visibility = 'hidden';
+                
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                toastr.success('Excel export completed');
+                
+            } catch (error) {
+                console.error('Error exporting Excel:', error);
+                toastr.error('Failed to export Excel');
+            }
+        }
+        
+        // ==================== URL PARAMETER HANDLING ====================
+        function getUrlParameter(name) {
+            name = name.replace(/[\[\]]/g, '\\$&');
+            const regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)');
+            const results = regex.exec(window.location.href);
+            if (!results) return null;
+            if (!results[2]) return '';
+            return decodeURIComponent(results[2].replace(/\+/g, ' '));
+        }
+        
+        // ==================== INITIALIZE ON LOAD ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load clients dropdown
+            loadClients();
+            
+            // Set default date to today
+            const today = new Date().toISOString().split('T')[0];
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            document.getElementById('startDate').value = yesterday.toISOString().split('T')[0];
+            document.getElementById('endDate').value = today;
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            // Initialize Toastr
+            toastr.options = {
+                "closeButton": true,
+                "progressBar": true,
+                "positionClass": "toast-top-right",
+                "timeOut": "5000"
+            };
+            
+            // Auto-load if there's a client selected in URL
+            const clientId = getUrlParameter('client_id');
+            if (clientId) {
+                document.getElementById('clientSelect').value = clientId;
+                setTimeout(() => {
+                    loadTradeHistory();
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
+
+    

@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Alice Blue Algo Trading</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 25px 30px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .modal-header.success {
+            background: linear-gradient(135deg, var(--success), #27ae60);
+        }
+
+        .modal-header.error {
+            background: linear-gradient(135deg, var(--danger), #c0392b);
+        }
+
+        .modal-header.warning {
+            background: linear-gradient(135deg, var(--warning), #e67e22);
+        }
+
+        .modal-header.info {
+            background: linear-gradient(135deg, var(--secondary), #3498db);
+        }
+
+        .modal-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            animation: bounce 0.6s ease;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .modal-body {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .modal-message {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .modal-actions .btn {
+            min-width: 120px;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #27ae60);
+            color: white;
+            border: none;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #27ae60, var(--success));
+            transform: translateY(-2px);
+        }
+
+        /* Existing CSS remains the same, just adding modal styles above */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d5aa0;
+            --accent: #00c9a7;
+            --danger: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --light-bg: #f8f9fa;
+            --dark-text: #333;
+            --light-text: #fff;
+            --border-color: #e1e5eb;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--light-text);
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-container i {
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            padding: 1.5rem 0;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: var(--dark-text);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: rgba(45, 90, 160, 0.1);
+            color: var(--secondary);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .sidebar-menu i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Settings Content */
+        .settings-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+
+        .settings-sidebar {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            padding: 1.5rem;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .settings-nav {
+            list-style: none;
+        }
+
+        .settings-nav li {
+            margin-bottom: 8px;
+        }
+
+        .settings-nav a {
+            display: flex;
+            align-items: center;
+            padding: 14px 18px;
+            color: var(--dark-text);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .settings-nav a:hover, .settings-nav a.active {
+            background-color: rgba(45, 90, 160, 0.1);
+            color: var(--secondary);
+        }
+
+        .settings-nav i {
+            margin-right: 12px;
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Settings Panels */
+        .settings-panel {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            padding: 2rem;
+            display: none;
+        }
+
+        .settings-panel.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.8rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .panel-header h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-header h3 i {
+            color: var(--secondary);
+        }
+
+        /* Settings Forms */
+        .settings-form {
+            max-width: 800px;
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-section h4 {
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(45, 90, 160, 0.1);
+        }
+
+        select.form-control {
+            cursor: pointer;
+            background-color: white;
+        }
+
+        .form-text {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        /* Toggle Switch */
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .toggle-label {
+            font-weight: 600;
+            color: var(--dark-text);
+            flex: 1;
+        }
+
+        .toggle-text {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-top: 3px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--success);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(45, 90, 160, 0.1);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* API Keys Section */
+        .api-keys-container {
+            margin-top: 1.5rem;
+        }
+
+        .api-key-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .api-key-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .api-key-name {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .api-key-value {
+            font-family: monospace;
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            word-break: break-all;
+            border: 1px solid var(--border-color);
+        }
+
+        .api-key-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        /* Danger Zone */
+        .danger-zone {
+            border: 2px solid var(--danger);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 3rem;
+            background: #fff9f9;
+        }
+
+        .danger-zone h4 {
+            color: var(--danger);
+            border-bottom-color: var(--danger);
+        }
+
+        .danger-zone p {
+            color: #6c757d;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Color Theme Options */
+        .theme-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .theme-option {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .theme-selector {
+            border: 3px solid var(--border-color);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-selector:hover {
+            border-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .theme-selector.selected {
+            border-color: var(--secondary);
+            background-color: rgba(45, 90, 160, 0.05);
+        }
+
+        .theme-preview {
+            height: 60px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .theme-light .theme-preview {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .theme-dark .theme-preview {
+            background: linear-gradient(135deg, #343a40 0%, #212529 100%);
+        }
+
+        .theme-blue .theme-preview {
+            background: linear-gradient(135deg, #1a365d 0%, #2d5aa0 100%);
+        }
+
+        /* Modal Animations */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 220px;
+            }
+            
+            .main-content {
+                padding: 1.5rem;
+            }
+            
+            .settings-container {
+                grid-template-columns: 250px 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .sidebar-menu li {
+                flex: 1;
+                min-width: 150px;
+            }
+            
+            .settings-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .settings-sidebar {
+                position: static;
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .nav-links a {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .settings-panel {
+                padding: 1.5rem;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .form-actions .btn {
+                width: 100%;
+            }
+            
+            .api-key-actions {
+                flex-direction: column;
+            }
+            
+            .api-key-actions .btn {
+                width: 100%;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 20px;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .modal-actions .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .theme-option {
+                min-width: 120px;
+            }
+            
+            .panel-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .panel-header .btn {
+                width: 100%;
+            }
+            
+            .settings-nav a {
+                padding: 12px 15px;
+                font-size: 0.95rem;
+            }
+            
+            .modal-header {
+                padding: 20px 15px 15px;
+            }
+            
+            .modal-body {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Modal Structure -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header success">
+                <div class="modal-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 class="modal-title">Success!</h2>
+            </div>
+            <div class="modal-body">
+                <p class="modal-message" id="successMessage">Operation completed successfully!</p>
+                <div class="modal-actions">
+                    <button class="btn btn-success" onclick="hideModal('successModal')">
+                        <i class="fas fa-check"></i> Continue
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="errorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header error">
+                <div class="modal-icon">
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+                <h2 class="modal-title">Error!</h2>
+            </div>
+            <div class="modal-body">
+                <p class="modal-message" id="errorMessage">An error occurred. Please try again.</p>
+                <div class="modal-actions">
+                    <button class="btn btn-danger" onclick="hideModal('errorModal')">
+                        <i class="fas fa-times"></i> Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="warningModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header warning">
+                <div class="modal-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h2 class="modal-title">Warning!</h2>
+            </div>
+            <div class="modal-body">
+                <p class="modal-message" id="warningMessage">Please review your action.</p>
+                <div class="modal-actions">
+                    <button class="btn btn-outline" onclick="hideModal('warningModal')">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button class="btn btn-primary" id="warningConfirmBtn">
+                        <i class="fas fa-check"></i> Confirm
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header info">
+                <div class="modal-icon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+                <h2 class="modal-title">Information</h2>
+            </div>
+            <div class="modal-body">
+                <p class="modal-message" id="infoMessage">Here's some information for you.</p>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" onclick="hideModal('infoModal')">
+                        <i class="fas fa-check"></i> OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <i class="fas fa-chart-line"></i>
+            <div class="logo-text">
+                <h1>Alice Blue Algo Trading</h1>
+            </div>
+        </div>
+        
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/strategies">Algo Strategies</a>
+            <a href="/market">Market</a>
+            <a href="/portfolio">Portfolio</a>
+            <a href="/tradehistory">Trade History</a>
+            <a href="/settings" class="active">Settings</a>
+        </div>
+        
+        <div class="user-info">
+            <div class="user-info-text">
+                <h3 class="user-name">Algo Trader</h3>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="/strategies"><i class="fas fa-robot"></i> Algo Strategies</a></li>
+                <li><a href="/marketanalysis"><i class="fas fa-chart-bar"></i> Market Analysis</a></li>
+                <li><a href="#"><i class="fas fa-wallet"></i> Portfolio</a></li>
+                <li><a href="/tradehistory"><i class="fas fa-history"></i> Trade History</a></li>
+                <li><a href="/settings" class="active"><i class="fas fa-cogs"></i> Settings</a></li>
+                <li><a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav> 
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h2><i class="fas fa-cogs"></i> Settings</h2>
+                <div>
+                    <button class="btn btn-primary" id="saveAllSettings">
+                        <i class="fas fa-save"></i> Save All Changes
+                    </button>
+                </div>
+            </div>
+
+            <div class="settings-container">
+                <!-- Settings Sidebar -->
+                <div class="settings-sidebar">
+                    <ul class="settings-nav">
+                        <li><a href="#account" class="active" data-panel="account"><i class="fas fa-user"></i> Account</a></li>
+                        <li><a href="#trading" data-panel="trading"><i class="fas fa-chart-line"></i> Trading Preferences</a></li>
+                        <li><a href="#risk" data-panel="risk"><i class="fas fa-shield-alt"></i> Risk Management</a></li>
+                        <li><a href="#notifications" data-panel="notifications"><i class="fas fa-bell"></i> Notifications</a></li>
+                        <li><a href="#api" data-panel="api"><i class="fas fa-key"></i> API Keys</a></li>
+                        <li><a href="#appearance" data-panel="appearance"><i class="fas fa-palette"></i> Appearance</a></li>
+                        <li><a href="#about" data-panel="about"><i class="fas fa-info-circle"></i> About</a></li>
+                    </ul>
+                </div>
+
+                <!-- Settings Panels -->
+                <div class="settings-panels">
+                    <!-- Account Panel -->
+                    <div class="settings-panel active" id="account-panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-user"></i> Account Settings</h3>
+                            <button class="btn btn-outline"><i class="fas fa-pencil-alt"></i> Edit Profile</button>
+                        </div>
+                        
+                        <form class="settings-form">
+                            <div class="form-section">
+                                <h4>Personal Information</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text" class="form-control" id="profile-name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" id="profile-email">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="profile-phone">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Account Type</label>
+                                        <select class="form-control">
+                                            <option>Individual</option>
+                                            <option>Corporate</option>
+                                            <option>Institutional</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h4>Security</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Change Password</label>
+                                        <input type="password" class="form-control" placeholder="Enter new password">
+                                        <div class="form-text">Minimum 8 characters with letters and numbers</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Confirm Password</label>
+                                        <input type="password" class="form-control" placeholder="Confirm new password">
+                                    </div>
+                                </div>
+                                
+                                <div class="toggle-group">
+                                    <div>
+                                        <div class="toggle-label">Two-Factor Authentication</div>
+                                        <div class="toggle-text">Add an extra layer of security to your account</div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-group">
+                                    <div>
+                                        <div class="toggle-label">Login Alerts</div>
+                                        <div class="toggle-text">Get notified of new logins to your account</div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-primary" id="saveProfileBtn">
+                                    <i class="fas fa-save"></i> Save Changes
+                                </button>
+                                <button type="button" class="btn btn-outline" id="cancelProfileBtn">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Trading Preferences Panel -->
+                    <div class="settings-panel" id="trading-panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-chart-line"></i> Trading Preferences</h3>
+                        </div>
+                        
+                        <form class="settings-form">
+                            <div class="form-section">
+                                <h4>Order Defaults</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Default Order Type</label>
+                                        <select class="form-control">
+                                            <option>Market</option>
+                                            <option>Limit</option>
+                                            <option>Stop Loss</option>
+                                            <option>Stop Loss Limit</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Default Product Type</label>
+                                        <select class="form-control">
+                                            <option>NRML</option>
+                                            <option>MIS</option>
+                                            <option>CNC</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Default Quantity</label>
+                                        <input type="number" class="form-control" value="10">
+                                        <div class="form-text">Default quantity for orders</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Default Validity</label>
+                                        <select class="form-control">
+                                            <option>DAY</option>
+                                            <option>IOC (Immediate or Cancel)</option>
+                                            <option>GTD (Good Till Date)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h4>Algo Trading Preferences</h4>
+                                <div class="toggle-group">
+                                    <div>
+                                        <div class="toggle-label">Auto Square-Off</div>
+                                        <div class="toggle-text">Automatically square off positions at EOD</div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-group">
+                                    <div>
+                                        <div class="toggle-label">Allow After-Market Orders</div>
+                                        <div class="toggle-text">Place orders after market hours</div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-group">
+                                    <div>
+                                        <div class="toggle-label">Quick Order Confirmation</div>
+                                        <div class="toggle-text">Reduce confirmation prompts for frequent orders</div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-primary" id="saveTradingBtn">
+                                    Save Preferences
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Risk Management Panel -->
+                    <div class="settings-panel" id="risk-panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-shield-alt"></i> Risk Management</h3>
+                        </div>
+                        
+                        <form class="settings-form">
+                            <div class="form-section">
+                                <h4>Position Limits</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Max Capital Per Trade (%)</label>
+                                        <input type="range" min="1" max="50" value="10" class="form-control">
+                                        <div class="form-text">Maximum 10% of capital per trade</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Max Open Positions</label>
+                                        <input type="number" class="form-control" value="5">
+                                        <div class="form-text">Maximum number of open positions</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Daily Loss Limit (₹)</label>
+                                        <input type="number" class="form-control" value="5000">
+                                        <div class="form-text">Stop trading after reaching daily loss limit</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Daily Profit Target (₹)</label>
+                                        <input type="number" class="form-control" value="10000">
+                                        <div class="form-text">Optional: Set daily profit target</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h4>Stop Loss Settings</h4>
+                                <div class="toggle-group">
+                                    <div>
+                                        <div class="toggle-label">Auto Stop-Loss</div>
+                                        <div class="toggle-text">Automatically add stop-loss to every trade</div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Default Stop-Loss (%)</label>
+                                        <input type="number" class="form-control" value="2">
+                                        <div class="form-text">Default stop-loss percentage</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Trailing Stop-Loss (%)</label>
+                                        <input type="number" class="form-control" value="1">
+                                        <div class="form-text">Trailing stop-loss percentage for profitable trades</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-primary" id="saveRiskBtn">
+                                    Save Risk Settings
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Notifications Panel -->
+                    <div class="settings-panel" id="notifications-panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-bell"></i> Notification Settings</h3>
+                        </div>
+                        
+                        <form class="settings-form">
+                            <div class="form-section">
+                                <h4>Notification Channels</h4>
+                                <div class="toggle-group">
+                                    <div>
+                                        <div class="toggle-label">Email Notifications</div>
+                                        <div class="toggle-text">Receive notifications via email</div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-group">
+                                    <div>
+                                        <div class="toggle-label">SMS Alerts</div>
+                                        <div class="toggle-text">Receive important alerts via SMS</div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-group">
+                                    <div>
+                                        <div class="toggle-label">Push Notifications</div>
+                                        <div class="toggle-text">Receive notifications on your devices</div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h4>What to Notify</h4>
+                                <div class="toggle-group">
+                                    <div>
+                                        <div class="toggle-label">Order Executions</div>
+                                        <div class="toggle-text">Notify when orders are executed</div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-group">
+                                    <div>
+                                        <div class="toggle-label">Stop Loss Triggered</div>
+                                        <div class="toggle-text">Notify when stop-loss is triggered</div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-group">
+                                    <div>
+                                        <div class="toggle-label">Margin Calls</div>
+                                        <div class="toggle-text">Notify on margin calls</div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-group">
+                                    <div>
+                                        <div class="toggle-label">Market News</div>
+                                        <div class="toggle-text">Receive important market news</div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-primary" id="saveNotificationsBtn">
+                                    Save Notification Settings
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- API Keys Panel -->
+                    <div class="settings-panel" id="api-panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-key"></i> API Key Management</h3>
+                            <button class="btn btn-success" id="generateApiKey">
+                                <i class="fas fa-plus"></i> Generate New Key
+                            </button>
+                        </div>
+                        
+                        <div class="api-keys-container">
+                            <div class="api-key-card">
+                                <div class="api-key-header">
+                                    <div class="api-key-name">Primary Trading Key</div>
+                                    <span class="side-badge side-buy">Active</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">API Key</label>
+                                    <div class="api-key-value">alice_**************************abcd1234</div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Permissions</label>
+                                    <div>Read, Write, Trade, WebSocket</div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Created</label>
+                                    <div>April 15, 2024</div>
+                                </div>
+                                <div class="api-key-actions">
+                                    <button class="btn btn-outline" data-api-key="primary">
+                                        <i class="fas fa-eye"></i> Show Key
+                                    </button>
+                                    <button class="btn btn-outline" data-api-key="primary">
+                                        <i class="fas fa-copy"></i> Copy
+                                    </button>
+                                    <button class="btn btn-danger" data-api-key="primary">
+                                        <i class="fas fa-trash"></i> Revoke
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="api-key-card">
+                                <div class="api-key-header">
+                                    <div class="api-key-name">Read-Only Key</div>
+                                    <span class="side-badge side-sell">Read Only</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">API Key</label>
+                                    <div class="api-key-value">alice_**************************efgh5678</div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Permissions</label>
+                                    <div>Read Only</div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Created</label>
+                                    <div>March 28, 2024</div>
+                                </div>
+                                <div class="api-key-actions">
+                                    <button class="btn btn-outline" data-api-key="readonly">
+                                        <i class="fas fa-eye"></i> Show Key
+                                    </button>
+                                    <button class="btn btn-outline" data-api-key="readonly">
+                                        <i class="fas fa-copy"></i> Copy
+                                    </button>
+                                    <button class="btn btn-danger" data-api-key="readonly">
+                                        <i class="fas fa-trash"></i> Revoke
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="danger-zone">
+                            <h4><i class="fas fa-exclamation-triangle"></i> Danger Zone</h4>
+                            <p>Revoking all API keys will immediately disable all automated trading strategies and third-party integrations.</p>
+                            <button class="btn btn-danger btn-block" id="revokeAllApiKeys">
+                                <i class="fas fa-skull-crossbones"></i> Revoke All API Keys
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Appearance Panel -->
+                    <div class="settings-panel" id="appearance-panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-palette"></i> Appearance</h3>
+                        </div>
+                        
+                        <form class="settings-form">
+                            <div class="form-section">
+                                <h4>Theme</h4>
+                                <div class="theme-options">
+                                    <div class="theme-option theme-light">
+                                        <div class="theme-selector selected">
+                                            <div class="theme-preview"></div>
+                                            <div>Light Theme</div>
+                                        </div>
+                                    </div>
+                                    <div class="theme-option theme-dark">
+                                        <div class="theme-selector">
+                                            <div class="theme-preview"></div>
+                                            <div>Dark Theme</div>
+                                        </div>
+                                    </div>
+                                    <div class="theme-option theme-blue">
+                                        <div class="theme-selector">
+                                            <div class="theme-preview"></div>
+                                            <div>Blue Theme</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h4>Chart Preferences</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Default Chart Type</label>
+                                        <select class="form-control">
+                                            <option>Candlestick</option>
+                                            <option>Line</option>
+                                            <option>Area</option>
+                                            <option>Heikin-Ashi</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Default Timeframe</label>
+                                        <select class="form-control">
+                                            <option>1 Minute</option>
+                                            <option>5 Minutes</option>
+                                            <option>15 Minutes</option>
+                                            <option>1 Hour</option>
+                                            <option>1 Day</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="toggle-group">
+                                    <div>
+                                        <div class="toggle-label">Dark Charts</div>
+                                        <div class="toggle-text">Use dark background for all charts</div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h4>Interface Preferences</h4>
+                                <div class="toggle-group">
+                                    <div>
+                                        <div class="toggle-label">Compact View</div>
+                                        <div class="toggle-text">Use compact interface with smaller elements</div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-group">
+                                    <div>
+                                        <div class="toggle-label">Animations</div>
+                                        <div class="toggle-text">Enable interface animations and transitions</div>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Default Dashboard View</label>
+                                    <select class="form-control">
+                                        <option>Standard View</option>
+                                        <option>Trading View (Advanced)</option>
+                                        <option>Portfolio View</option>
+                                        <option>Minimalist View</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-primary" id="saveAppearanceBtn">
+                                    Save Appearance Settings
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- About Panel -->
+                    <div class="settings-panel" id="about-panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-info-circle"></i> About</h3>
+                        </div>
+                        
+                        <div class="settings-form">
+                            <div class="form-section">
+                                <h4>Alice Blue Algo Trading Platform</h4>
+                                <p>Version 1.0.0</p>
+                                <p>Build Date: Dec 27, 2026</p>
+                                
+                                <div style="margin: 2rem 0; padding: 1.5rem; background: #f8f9fa; border-radius: 8px;">
+                                    <h5>Platform Features</h5>
+                                    <ul style="margin: 1rem 0 1rem 1.5rem;">
+                                        <li>Advanced Algorithmic Trading</li>
+                                        <li>Real-time Market Data</li>
+                                        <li>Risk Management Tools</li>
+                                        <li>Backtesting Engine</li>
+                                        <li>Multi-Strategy Support</li>
+                                        <li>API Integration</li>
+                                    </ul>
+                                </div>
+                                
+                                <div style="margin: 2rem 0; padding: 1.5rem; background: #f8f9fa; border-radius: 8px;">
+                                    <h5>System Status</h5>
+                                    <div style="display: flex; align-items: center; margin: 0.5rem 0;">
+                                        <i class="fas fa-circle" style="color: var(--success); margin-right: 10px;"></i>
+                                        <span>Trading Engine: <strong>Operational</strong></span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; margin: 0.5rem 0;">
+                                        <i class="fas fa-circle" style="color: var(--success); margin-right: 10px;"></i>
+                                        <span>Market Data: <strong>Connected</strong></span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; margin: 0.5rem 0;">
+                                        <i class="fas fa-circle" style="color: var(--success); margin-right: 10px;"></i>
+                                        <span>Order Execution: <strong>Active</strong></span>
+                                    </div>
+                                </div>
+                                
+                                <div style="margin-top: 2rem;">
+                                    <h5>Support & Resources</h5>
+                                    <p>For support, documentation, or to report issues:</p>
+                                    <div style="display: flex; gap: 15px; margin-top: 1rem;">
+                                        <button class="btn btn-outline">
+                                            <i class="fas fa-book"></i> Documentation
+                                        </button>
+                                        <button class="btn btn-outline">
+                                            <i class="fas fa-question-circle"></i> Help Center
+                                        </button>
+                                        <button class="btn btn-outline">
+                                            <i class="fas fa-bug"></i> Report Issue
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline">
+                                    <i class="fas fa-redo"></i> Check for Updates
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+   <script>
+    // Global variable to store original profile data
+    let originalProfileData = {};
+
+    // Modal Functions
+    function showModal(modalId, message = '') {
+        const modal = document.getElementById(modalId);
+        if (message) {
+            const messageElement = modal.querySelector('.modal-message');
+            if (messageElement) {
+                messageElement.textContent = message;
+            }
+        }
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function hideModal(modalId) {
+        const modal = document.getElementById(modalId);
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    // Close modal when clicking outside
+    document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+    });
+
+    // Email validation helper function
+    function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+
+    async function loadAccountProfile() {
+        try {
+            const response = await fetch('/api/account/profile');
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                console.error('Failed to load profile:', result.message);
+                showModal('errorModal', 'Failed to load profile data. Please try again.');
+                return;
+            }
+
+            const data = result.data;
+            
+            // Store original data for cancel functionality
+            originalProfileData = {
+                name: data.name || '',
+                email: data.email || '',
+                phone: data.phone || ''
+            };
+
+            // Populate form fields
+            document.getElementById('profile-name').value = data.name || '';
+            document.getElementById('profile-email').value = data.email || '';
+            document.getElementById('profile-phone').value = data.phone || '';
+
+            // Update header name
+            const userNameElement = document.querySelector('.user-name');
+            if (userNameElement && data.name) {
+                userNameElement.textContent = data.name;
+            }
+
+        } catch (error) {
+            console.error('Error loading profile:', error);
+            showModal('errorModal', 'Error loading profile. Please check your connection.');
+        }
+    }
+
+    async function saveProfileChanges() {
+        try {
+            const name = document.getElementById('profile-name').value.trim();
+            const email = document.getElementById('profile-email').value.trim();
+            const phone = document.getElementById('profile-phone').value.trim();
+            
+            // Basic validation
+            if (!name) {
+                showModal('errorModal', 'Name is required');
+                document.getElementById('profile-name').focus();
+                return;
+            }
+            
+            if (!email) {
+                showModal('errorModal', 'Email is required');
+                document.getElementById('profile-email').focus();
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                showModal('errorModal', 'Please enter a valid email address');
+                document.getElementById('profile-email').focus();
+                return;
+            }
+            
+            // Show loading state
+            const saveBtn = document.getElementById('saveProfileBtn');
+            const originalText = saveBtn.innerHTML;
+            saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+            saveBtn.disabled = true;
+            
+            const response = await fetch('/api/account/profile', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    phone: phone
+                })
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                showModal('successModal', result.message);
+                
+                // Update the username in the header
+                const userNameElement = document.querySelector('.user-name');
+                if (userNameElement) {
+                    userNameElement.textContent = name;
+                }
+                
+                // Update original data
+                originalProfileData = { name, email, phone };
+            } else {
+                showModal('errorModal', result.message || 'Failed to save profile');
+            }
+            
+        } catch (error) {
+            console.error('Error saving profile:', error);
+            showModal('errorModal', 'An error occurred while saving profile');
+        } finally {
+            // Reset button state
+            const saveBtn = document.getElementById('saveProfileBtn');
+            if (saveBtn) {
+                saveBtn.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+                saveBtn.disabled = false;
+            }
+        }
+    }
+
+    function cancelProfileChanges() {
+        // Restore original values
+        document.getElementById('profile-name').value = originalProfileData.name;
+        document.getElementById('profile-email').value = originalProfileData.email;
+        document.getElementById('profile-phone').value = originalProfileData.phone;
+        
+        showModal('infoModal', 'Changes discarded');
+    }
+
+    function preventFormSubmit(event) {
+        event.preventDefault();
+        return false;
+    }
+
+    // Main initialization
+    document.addEventListener('DOMContentLoaded', function() {
+        // Load profile data
+        loadAccountProfile();
+
+        // Panel navigation
+        const navLinks = document.querySelectorAll('.settings-nav a');
+        const panels = document.querySelectorAll('.settings-panel');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links and panels
+                navLinks.forEach(nav => nav.classList.remove('active'));
+                panels.forEach(panel => panel.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Show corresponding panel
+                const panelId = this.getAttribute('data-panel');
+                document.getElementById(`${panelId}-panel`).classList.add('active');
+            });
+        });
+
+        // Save All Settings button
+        document.getElementById('saveAllSettings').addEventListener('click', async function() {
+            // Save profile first
+            await saveProfileChanges();
+            
+            // Show success message
+            showModal('successModal', 'All settings have been processed successfully!');
+        });
+
+        // Account panel save button
+        const accountSaveBtn = document.getElementById('saveProfileBtn');
+        if (accountSaveBtn) {
+            accountSaveBtn.addEventListener('click', saveProfileChanges);
+        }
+
+        // Account panel cancel button
+        const accountCancelBtn = document.getElementById('cancelProfileBtn');
+        if (accountCancelBtn) {
+            accountCancelBtn.addEventListener('click', cancelProfileChanges);
+        }
+
+        // Prevent form submission on all forms
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', preventFormSubmit);
+        });
+
+        // Generate API Key button
+        const generateApiKeyBtn = document.getElementById('generateApiKey');
+        if (generateApiKeyBtn) {
+            generateApiKeyBtn.addEventListener('click', function() {
+                showModal('infoModal', 'Generating new API key...');
+                // In a real app, this would make an API call to generate a new key
+            });
+        }
+
+        // Theme selection
+        const themeSelectors = document.querySelectorAll('.theme-selector');
+        themeSelectors.forEach(selector => {
+            selector.addEventListener('click', function() {
+                themeSelectors.forEach(s => s.classList.remove('selected'));
+                this.classList.add('selected');
+                showModal('infoModal', 'Theme changed. Click "Save Appearance Settings" to apply.');
+            });
+        });
+
+        // Copy API Key buttons
+        document.querySelectorAll('.fa-copy').forEach(icon => {
+            icon.closest('button').addEventListener('click', function() {
+                showModal('successModal', 'API key copied to clipboard!');
+            });
+        });
+
+        // Show API Key buttons
+        document.querySelectorAll('.fa-eye').forEach(icon => {
+            icon.closest('button').addEventListener('click', function() {
+                showModal('warningModal', 'API key revealed. Keep it secure!');
+            });
+        });
+
+        // Revoke API Key buttons
+        document.querySelectorAll('.fa-trash').forEach(icon => {
+            icon.closest('button').addEventListener('click', function() {
+                showModal('warningModal', 'Are you sure you want to revoke this API key? This will disable any strategies using it.');
+                
+                // Set up confirmation button
+                document.getElementById('warningConfirmBtn').onclick = function() {
+                    showModal('successModal', 'API key revoked successfully!');
+                    hideModal('warningModal');
+                };
+            });
+        });
+
+        // Revoke All API Keys button
+        const revokeAllBtn = document.getElementById('revokeAllApiKeys');
+        if (revokeAllBtn) {
+            revokeAllBtn.addEventListener('click', function() {
+                showModal('warningModal', 'WARNING: This will revoke ALL API keys and immediately disable all automated trading. Are you absolutely sure?');
+                
+                // Set up confirmation button
+                document.getElementById('warningConfirmBtn').onclick = function() {
+                    showModal('errorModal', 'All API keys have been revoked. Automated trading is now disabled.');
+                    hideModal('warningModal');
+                };
+            });
+        }
+
+        // Range input display
+        const rangeInput = document.querySelector('input[type="range"]');
+        if (rangeInput) {
+            rangeInput.addEventListener('input', function() {
+                const valueDisplay = this.nextElementSibling;
+                if (valueDisplay && valueDisplay.classList.contains('form-text')) {
+                    valueDisplay.textContent = `Maximum ${this.value}% of capital per trade`;
+                }
+            });
+        }
+
+        // Other save buttons
+        document.getElementById('saveTradingBtn')?.addEventListener('click', function() {
+            showModal('successModal', 'Trading preferences saved successfully!');
+        });
+
+        document.getElementById('saveRiskBtn')?.addEventListener('click', function() {
+            showModal('successModal', 'Risk management settings saved successfully!');
+        });
+
+        document.getElementById('saveNotificationsBtn')?.addEventListener('click', function() {
+            showModal('successModal', 'Notification settings saved successfully!');
+        });
+
+        document.getElementById('saveAppearanceBtn')?.addEventListener('click', function() {
+            showModal('successModal', 'Appearance settings saved successfully!');
+        });
+
+        // Close modals with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Account</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .welcome-section {
+            flex: 1;
+            background: linear-gradient(to bottom right, #4a6cf7, #6a11cb);
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .welcome-section p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .features-list i {
+            margin-right: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .signup-section {
+            flex: 1.2;
+            padding: 40px;
+        }
+
+        .signup-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .signup-header h2 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .signup-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+            font-size: 0.95rem;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e1e5ee;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-with-icon input:focus {
+            border-color: #4a6cf7;
+            box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.1);
+            outline: none;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+            transition: color 0.3s ease;
+        }
+
+        .input-with-icon input:focus + i {
+            color: #4a6cf7;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #777;
+            transition: color 0.3s ease;
+        }
+
+        .toggle-password:hover {
+            color: #4a6cf7;
+        }
+
+        .password-strength {
+            margin-top: 8px;
+            font-size: 0.85rem;
+        }
+
+        .strength-meter {
+            height: 5px;
+            background: #eee;
+            border-radius: 5px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            margin: 25px 0;
+        }
+
+        .terms-checkbox input {
+            margin-top: 3px;
+            margin-right: 10px;
+        }
+
+        .terms-checkbox label {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .terms-checkbox a {
+            color: #4a6cf7;
+            text-decoration: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to right, #4a6cf7, #6a11cb);
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(74, 108, 247, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(74, 108, 247, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .footer-text a {
+            color: #4a6cf7;
+            font-weight: 600;
+            text-decoration: none;
+            margin-left: 5px;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+
+        .social-signup {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .social-signup p {
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .social-signup p:before, .social-signup p:after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: #eee;
+        }
+
+        .social-signup p:before {
+            left: 0;
+        }
+
+        .social-signup p:after {
+            right: 0;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px);
+        }
+
+        .social-icons .google {
+            background: #DB4437;
+        }
+
+        .social-icons .facebook {
+            background: #4267B2;
+        }
+
+        .social-icons .twitter {
+            background: #1DA1F2;
+        }
+
+        .security-info {
+            margin-top: 30px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Validation styles */
+        .input-with-icon.valid input {
+            border-color: #4CAF50;
+        }
+
+        .input-with-icon.invalid input {
+            border-color: #f44336;
+        }
+
+        .validation-message {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .validation-message.valid {
+            color: #4CAF50;
+            display: block;
+        }
+
+        .validation-message.invalid {
+            color: #f44336;
+            display: block;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                max-width: 500px;
+            }
+
+            .welcome-section {
+                padding: 30px;
+            }
+
+            .welcome-section h1 {
+                font-size: 2rem;
+            }
+
+            .social-signup p:before, .social-signup p:after {
+                width: 25%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .signup-section, .welcome-section {
+                padding: 25px;
+            }
+
+            .social-signup p:before, .social-signup p:after {
+                width: 20%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome/Info Section -->
+        <div class="welcome-section">
+            <h1>Join Our Community</h1>
+            <p>Create an account to unlock exclusive features and personalized content tailored just for you.</p>
+            
+            <ul class="features-list">
+                <li><i class="fas fa-check"></i> Access to premium content</li>
+                <li><i class="fas fa-check"></i> Personalized recommendations</li>
+                <li><i class="fas fa-check"></i> Save your progress across devices</li>
+                <li><i class="fas fa-check"></i> Priority customer support</li>
+            </ul>
+            
+            <div class="security-info">
+                <p><i class="fas fa-shield-alt"></i> Your data is secure with us. We never share your personal information.</p>
+            </div>
+        </div>
+
+        <!-- Signup Form Section -->
+        <div class="signup-section">
+            <div class="signup-header">
+                <h2>Create Account</h2>
+                <p>Fill in your details to get started</p>
+            </div>
+
+            <form method="POST" action="/signup" id="signupForm" onsubmit="return validateForm()">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <div class="input-with-icon" id="name-container">
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="validation-message" id="name-validation"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <div class="input-with-icon" id="phone-container">
+                        <input type="text" id="phone" name="phone" required placeholder="Enter your phone number">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="validation-message" id="phone-validation"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-with-icon" id="email-container">
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="validation-message" id="email-validation"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon" id="password-container">
+                        <input type="password" id="password" name="password" required placeholder="Create a strong password">
+                        <i class="fas fa-lock"></i>
+                        <span class="toggle-password" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                    <div class="password-strength">
+                        <span id="strength-text">Password strength: </span>
+                        <div class="strength-meter">
+                            <div class="strength-fill" id="strength-fill"></div>
+                        </div>
+                    </div>
+                    <div class="validation-message" id="password-validation"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-with-icon" id="confirm-container">
+                        <input type="password" id="confirmPassword" required placeholder="Re-enter your password">
+                        <i class="fas fa-lock"></i>
+                        <span class="toggle-password" id="toggleConfirmPassword">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                    <div class="validation-message" id="confirm-validation"></div>
+                </div>
+
+                <div class="terms-checkbox">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn">
+                    <span id="btn-text">Create Account</span>
+                    <i class="fas fa-spinner fa-spin hidden" id="loading-spinner"></i>
+                </button>
+            </form>
+
+            <div class="social-signup">
+                <p>Or sign up with</p>
+                <div class="social-icons">
+                    <a href="#" class="google" title="Sign up with Google">
+                        <i class="fab fa-google"></i>
+                    </a>
+                    <a href="#" class="facebook" title="Sign up with Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="twitter" title="Sign up with Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-text">
+                Already have an account?
+                <a href="/">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // DOM Elements
+    const signupForm = document.getElementById('signupForm');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const togglePasswordBtn = document.getElementById('togglePassword');
+    const toggleConfirmPasswordBtn = document.getElementById('toggleConfirmPassword');
+    const strengthFill = document.getElementById('strength-fill');
+    const strengthText = document.getElementById('strength-text');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btn-text');
+    const loadingSpinner = document.getElementById('loading-spinner');
+
+    // Toggle password visibility
+    function togglePasswordVisibility(input, icon) {
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    }
+
+    // Password strength checker
+    function checkPasswordStrength(password) {
+        let strength = 0;
+        
+        if (password.length >= 8) strength += 25;
+        if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength += 25;
+        if (/\d/.test(password)) strength += 25;
+        if (/[^A-Za-z0-9]/.test(password)) strength += 25;
+        
+        strengthFill.style.width = `${strength}%`;
+        
+        if (strength < 50) {
+            strengthFill.style.backgroundColor = '#f44336';
+            strengthText.textContent = 'Password strength: Weak';
+        } else if (strength < 75) {
+            strengthFill.style.backgroundColor = '#ff9800';
+            strengthText.textContent = 'Password strength: Fair';
+        } else {
+            strengthFill.style.backgroundColor = '#4CAF50';
+            strengthText.textContent = 'Password strength: Strong';
+        }
+    }
+
+    // Main validation function
+    function validateForm() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const termsChecked = document.getElementById('terms').checked;
+
+    const phoneRegex = /^[6-9]\d{9}$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    let isValid = true;
+
+    // Reset validation messages
+    document.querySelectorAll('.validation-message').forEach(el => {
+        el.classList.remove('valid', 'invalid');
+        el.textContent = '';
+    });
+
+    // Name validation
+    if (name.length < 2) {
+        document.getElementById('name-validation').textContent =
+            'Name must be at least 2 characters';
+        document.getElementById('name-validation').classList.add('invalid');
+        isValid = false;
+    }
+
+    // Phone validation
+    if (!phoneRegex.test(phone)) {
+        document.getElementById('phone-validation').textContent =
+            'Please enter a valid 10-digit phone number';
+        document.getElementById('phone-validation').classList.add('invalid');
+        isValid = false;
+    }
+
+    // Email validation
+    if (!emailRegex.test(email)) {
+        document.getElementById('email-validation').textContent =
+            'Please enter a valid email';
+        document.getElementById('email-validation').classList.add('invalid');
+        isValid = false;
+    }
+
+    // Password validation
+    if (password.length < 8) {
+        document.getElementById('password-validation').textContent =
+            'Password must be at least 8 characters';
+        document.getElementById('password-validation').classList.add('invalid');
+        isValid = false;
+    }
+
+    // Confirm password validation
+    if (password !== confirmPassword) {
+        document.getElementById('confirm-validation').textContent =
+            'Passwords do not match';
+        document.getElementById('confirm-validation').classList.add('invalid');
+        isValid = false;
+    }
+
+    // Terms validation
+    if (!termsChecked) {
+        alert('Please agree to the Terms of Service and Privacy Policy');
+        isValid = false;
+    }
+
+    if (isValid) {
+        btnText.textContent = 'Creating Account...';
+        loadingSpinner.style.display = 'inline-block';
+        submitBtn.disabled = true;
+        return true;
+    }
+
+    return false;
+}
+
+
+    // Event Listeners
+    togglePasswordBtn.addEventListener('click', () => {
+        togglePasswordVisibility(passwordInput, togglePasswordBtn.querySelector('i'));
+    });
+
+    toggleConfirmPasswordBtn.addEventListener('click', () => {
+        togglePasswordVisibility(confirmPasswordInput, toggleConfirmPasswordBtn.querySelector('i'));
+    });
+
+    passwordInput.addEventListener('input', () => {
+        checkPasswordStrength(passwordInput.value);
+    });
+
+    // Real-time password match check
+    confirmPasswordInput.addEventListener('input', () => {
+        const password = passwordInput.value;
+        const confirm = confirmPasswordInput.value;
+        
+        if (confirm && password !== confirm) {
+            document.getElementById('confirm-validation').textContent = 'Passwords do not match';
+            document.getElementById('confirm-validation').classList.add('invalid');
+        } else if (confirm && password === confirm) {
+            document.getElementById('confirm-validation').textContent = 'Passwords match';
+            document.getElementById('confirm-validation').classList.add('valid');
+        }
+    });
+
+    // Real-time email validation
+    document.getElementById('email').addEventListener('blur', (e) => {
+        const email = e.target.value;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        
+        if (email && !emailRegex.test(email)) {
+            document.getElementById('email-validation').textContent = 'Please enter a valid email';
+            document.getElementById('email-validation').classList.add('invalid');
+        } else if (email) {
+            document.getElementById('email-validation').textContent = 'Valid email';
+            document.getElementById('email-validation').classList.add('valid');
+        }
+    });
+
+    // Real-time name validation
+    document.getElementById('name').addEventListener('blur', (e) => {
+        const name = e.target.value;
+        
+        if (name && name.length < 2) {
+            document.getElementById('name-validation').textContent = 'Name must be at least 2 characters';
+            document.getElementById('name-validation').classList.add('invalid');
+        } else if (name) {
+            document.getElementById('name-validation').textContent = 'Valid name';
+            document.getElementById('name-validation').classList.add('valid');
+        }
+    });
+
+    // Add visual feedback on focus
+    document.querySelectorAll('.input-with-icon input').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'scale(1.02)';
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.style.transform = 'scale(1)';
+        });
+    });
+</script>
+</body>
+</html>

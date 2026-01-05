@@ -1,0 +1,13 @@
+[
+  {
+    "order_id": "25121500110827",
+    "symbol": "CRUDEOIL16DEC25C5200",
+    "exchange": "MCX",
+    "side": "Buy",
+    "price": 72.0,
+    "quantity": 100,
+    "lots": 1,
+    "status": "PENDING",
+    "timestamp": "2025-12-15T13:10:47.097553"
+  }
+]
